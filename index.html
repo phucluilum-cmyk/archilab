@@ -429,6 +429,10 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background
 .techq{display:flex;flex-direction:column;gap:var(--s3)}
 .techq .field input{width:100%}
 .techq .pill{align-self:flex-start}
+.helprow{border-top:1px dashed var(--border);padding-top:var(--s3);margin-top:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.hint{font-size:13px;color:var(--muted)}.hint summary{cursor:pointer;color:var(--accent,#087E83);font-weight:600;width:max-content}.hint p{margin:var(--s1) 0 0}
+.techprops{margin:0 0 var(--s2);display:grid;grid-template-columns:max-content 1fr;gap:2px var(--s3);font-size:14px}.techprops dt{color:var(--muted)}.techprops dd{margin:0;font-weight:600}
+.stage3d.walking canvas{cursor:crosshair}
 .gvlock{border-top:1px dashed var(--border);padding-top:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
 .gvlock input{flex:1 1 120px;min-width:0}
 
@@ -515,6 +519,11 @@ body.lock-nt .tool[data-tool="item"],body.lock-nt .cat,body.lock-nt .matcard{dis
         </div>
         <p class="small" id="b-msg" aria-live="polite"></p>
         <div class="note" id="briefshow" hidden></div>
+        <div class="helprow" id="b-helprow" hidden>
+          <p class="small" id="b-helptip"></p>
+          <div class="row"><input id="b-helppin" type="password" inputmode="numeric" autocomplete="off" placeholder="Mã của giáo viên" aria-label="Mã của giáo viên" style="width:170px" hidden><button class="btn ghost" id="b-help">Dựng giúp bản vẽ theo đề</button></div>
+          <p class="small" id="b-helpmsg" aria-live="polite"></p>
+        </div>
       </div>
       <div class="card">
         <h3>Sau bài học, em làm được</h3>
@@ -713,7 +722,7 @@ body.lock-nt .tool[data-tool="item"],body.lock-nt .cat,body.lock-nt .matcard{dis
                   <button data-mv="b" aria-label="Đi lùi"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
                   <button data-mv="r" aria-label="Quay phải"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
                 </div>
-                <span class="walktip">Phím mũi tên hoặc W A S D để đi · kéo chuột để nhìn quanh · Esc để thoát</span>
+                <span class="walktip">Phím mũi tên hoặc W A S D để đi · kéo chuột để nhìn quanh · bấm vào đồ vật để mở bản vẽ · Esc để thoát</span>
                 <button class="btn ghost" id="tourpause">Tạm dừng</button><button class="btn" id="walkexit">Thoát đi bộ</button>
               </div>
             </div></div>
@@ -4990,15 +4999,15 @@ function pinHash(t){var h=2166136261,x='xv|'+String(t).trim();for(var i=0;i<x.le
 var UK='xuong-ve-mo-dap-an';
 function gvOpen(){try{return !!ses.ph&&localStorage.getItem(UK)===ses.ph}catch(e){return false}}
 function techAns(it){model.ans=model.ans||{};return model.ans[it.type]=model.ans[it.type]||{}}
-var TQ=[['L','Chiều dài của vật (mm)','Đọc ở hình chiếu đứng hoặc hình chiếu bằng.'],['W','Chiều rộng, tức chiều sâu (mm)','Đọc ở hình chiếu cạnh.'],['H','Chiều cao (mm)','Đọc ở hình chiếu đứng hoặc hình chiếu cạnh.'],['A','Diện tích vật chiếm trên sàn (m²)','Tính từ chiều dài và chiều rộng, đổi ra mét.']];
+var TQ=[['L','Chiều dài của vật (mm)','Nhìn hình chiếu đứng (hình trên cùng, bên trái). Chiều dài là con số ghi trên đường kích thước nằm ngang ngoài cùng.'],['W','Chiều rộng, tức chiều sâu (mm)','Nhìn hình chiếu cạnh (bên phải hình chiếu đứng). Chiều rộng là con số trên đường kích thước nằm ngang ngoài cùng của hình này.'],['H','Chiều cao (mm)','Nhìn hình chiếu đứng hoặc hình chiếu cạnh. Chiều cao là con số trên đường kích thước thẳng đứng ngoài cùng.'],['A','Diện tích vật chiếm trên sàn (m²)','Diện tích = chiều dài × chiều rộng. Đổi milimét ra mét trước khi nhân, ví dụ 1 600 mm = 1,6 m. Làm tròn đến một chữ số thập phân.']];
 function techNum(v){v=String(v==null?'':v).replace(/\s/g,'').replace(',','.');if(v==='')return null;if((v.match(/\./g)||[]).length===1&&/\.\d{3}$/.test(v)&&!/^0\./.test(v))v=v.replace('.','');var n=parseFloat(v);return isNaN(n)?null:n}
 function techPanel(it){var el=$('p-tech');if(!el)return;var d=techData(it),open=gvOpen();
   el.innerHTML=(open?'<dl class="techdl"><div><dt>Dài × rộng × cao</dt><dd>'+mm(d.L)+' × '+mm(d.W)+(d.H?' × '+mm(d.H):'')+' mm</dd></div><div><dt>Diện tích chiếm sàn</dt><dd>'+vn(d.area)+' m²</dd></div></dl>':'')+
     (d.T?'<button class="techthumb" id="p-techbtn" aria-label="Mở bản vẽ hình chiếu của '+esc(d.D.n)+'">'+techSheet(it)+'<span>Bấm để mở bản vẽ và trả lời câu hỏi đọc bản vẽ</span></button>':'<p class="small">Bản vẽ hình chiếu của vật cần không gian 3D và ít nhất một bức tường trên bản vẽ.</p>');
   var b=$('p-techbtn');if(b)b.onclick=function(){techOpen(it)}}
-function techSide(it){var d=techData(it),open=gvOpen(),an=techAns(it),key={L:d.L*1000,W:d.W*1000,H:d.H*1000,A:d.area},h='<h3>Đọc bản vẽ và trả lời</h3><p class="small">Số liệu của vật đang được ẩn. Hãy đọc các con số trên bản vẽ rồi điền vào ô.</p>';
+function techSide(it){var d=techData(it),open=gvOpen(),an=techAns(it),key={L:d.L*1000,W:d.W*1000,H:d.H*1000,A:d.area},vr=ITEMS[it.type].v,h='<dl class="techprops"><dt>Tên vật</dt><dd>'+esc(d.D.n)+'</dd>'+(vr?'<dt>Kiểu</dt><dd>'+esc(vr[it.v||0]||vr[0])+'</dd>':'')+'<dt>Vị trí</dt><dd>'+(d.room?esc(d.room.name||'Phòng chưa đặt tên'):'Ngoài các phòng')+(d.D.wall?' · treo tường':d.D.up?' · gắn trần':' · đặt trên sàn')+'</dd></dl><h3>Đọc bản vẽ và trả lời</h3><p class="small">Số liệu của vật đang được ẩn. Hãy đọc các con số trên bản vẽ rồi điền vào ô. Bí thì mở Gợi ý.</p>';
   TQ.forEach(function(q){var v=techNum(an[q[0]]),ok=v!=null&&Math.abs(v-key[q[0]])<=(q[0]==='A'?0.051:5.1);
-    h+='<label class="field"><span class="label">'+q[1]+'</span><input data-tq="'+q[0]+'" inputmode="decimal" autocomplete="off" value="'+esc(an[q[0]]||'')+'"'+(open?' readonly':'')+'><span class="small">'+q[2]+'</span>'+
+    h+='<label class="field"><span class="label">'+q[1]+'</span><input data-tq="'+q[0]+'" inputmode="decimal" autocomplete="off" value="'+esc(an[q[0]]||'')+'"'+(open?' readonly':'')+'><details class="hint"><summary>Gợi ý</summary><p>'+q[2]+'</p></details>'+
       (open?'<span class="pill '+(ok?'ok':'bad')+'">'+(v==null?'Chưa trả lời':ok?'Đúng':'Chưa đúng')+' · đáp án '+(q[0]==='A'?vn(key.A)+' m²':mm(key[q[0]]/1000)+' mm')+'</span>':'')+'</label>'});
   if(open)h+='<div class="note"><p class="small"><b>Giáo viên đã mở đáp án.</b>'+(d.room&&!d.D.up&&!d.D.wall?' Vật đang đặt trong '+esc(d.room.name||'phòng chưa đặt tên')+' ('+vn(d.room.area)+' m²), chiếm '+vn(Math.round(d.area/d.room.area*1000)/10,1)+'% diện tích phòng.':'')+'</p></div><div class="row"><button class="btn ghost" id="tq-lock">Khoá lại đáp án</button></div>';
   else h+='<div class="row"><button class="btn" id="tq-save">Lưu câu trả lời</button></div><div class="gvlock"><span class="label">Dành cho giáo viên</span>'+(ses.ph?'<div class="row"><input id="tq-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Mã mở đáp án" aria-label="Mã mở đáp án của giáo viên"><button class="btn ghost" id="tq-open">Mở đáp án</button></div>':'<p class="small">Giáo viên chưa đặt mã mở đáp án. Đặt mã ở trang giáo viên, mục Thiết lập buổi học.</p>')+'</div>';
@@ -5348,9 +5357,10 @@ var V3=(function(){
     if(walk.on){walk.yaw+=dx*0.005;walk.pitch=Math.max(-1.1,Math.min(1.1,walk.pitch+dy*0.004));walkMoved();return}
     if(drag.pan){var s=orb.r*0.0016,c=Math.cos(orb.th),sn=Math.sin(orb.th);orb.tx-=(dx*c+dy*sn*Math.cos(orb.ph))*s;orb.tz-=(-dx*sn+dy*c*Math.cos(orb.ph))*s}
     else{orb.th-=dx*0.008;orb.ph=Math.max(0.001,Math.min(1.55,orb.ph-dy*0.008))}dirty=true});
-  cv.addEventListener('pointerup',function(e){var d=drag;drag=null;if(walk.on||!d||Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>5)return;
+  cv.addEventListener('pointerup',function(e){var d=drag;drag=null;if(!d||Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>5)return;
     var r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
     var hit=ray.intersectObjects(root.children,false).find(function(h){return h.object.userData.k&&planes.every(function(p){return p.distanceToPoint(h.point)>=-1e-3})});
+    if(walk.on){if(tour)return;if(hit&&hit.object.userData.k==='item'&&hit.distance<8){keys={};api.onWalkPick(hit.object.userData.id)}return}
     api.onPick(hit?{k:hit.object.userData.k,id:hit.object.userData.id}:{})});
   cv.addEventListener('wheel',function(e){if(walk.on)return;e.preventDefault();orb.r=Math.max(4,Math.min(80,orb.r*(1+e.deltaY*0.0012)));dirty=true},{passive:false});
   /* nút góc nhìn, kiểu cắt */
@@ -5490,7 +5500,7 @@ var V3=(function(){
   api.walker=function(){return walk.on?{x:walk.x,y:walk.z,yaw:walk.yaw}:null};
   api.walkTo=function(x,y){if(!walk.on)return;walk.x=x;walk.z=y;walkMoved()};
   api.exitWalk=exitWalk;api.onWalk=function(){};
-  api.onPick=function(){};api.onCut=function(){};
+  api.onPick=function(){};api.onWalkPick=function(){};api.onCut=function(){};
   requestAnimationFrame(frame);
   return api;
 })();
@@ -5712,17 +5722,66 @@ function briefChecks(m,a){var B=m.brief&&briefOf(m.brief.id);if(!B)return [];var
 function lotSvg(){var B=model.brief&&briefOf(model.brief.id);if(!B)return '';var L=lotOf(B);
   return '<rect x="'+L.x0+'" y="'+L.y0+'" width="'+B.lot[0]+'" height="'+B.lot[1]+'" fill="none" stroke="#A15C00" stroke-width="0.05" stroke-dasharray="0.3 0.15" pointer-events="none"/><text x="'+r3(L.x0+0.12)+'" y="'+r3(L.y1+0.34)+'" font-size="0.24" font-weight="700" fill="#A15C00" pointer-events="none">Ranh khu đất '+mm(B.lot[0])+' × '+mm(B.lot[1])+' · mặt trước</text>'}
 var bHtml=null;
-function paintBrief(){var b=model.brief,B=b&&briefOf(b.id),h=B?b.to+'|'+B.id:'';if(h===bHtml)return;bHtml=h;
+function paintBrief(){var b=model.brief,B=b&&briefOf(b.id),h=B?b.to+'|'+B.id+'|'+(helpNeedPin()?1:0):'';if(h===bHtml)return;bHtml=h;
   $('briefshow').innerHTML=B?briefHtml(B,b.to)+'<p class="small">Mã đề '+esc(b.ma)+'. Đường ranh khu đất hiện bằng nét đứt màu nâu ở bước 3; bước 4 tự kiểm tra bản vẽ theo đề này.</p>':'';
   $('briefshow').hidden=!B;
   var bar=$('briefbar');bar.hidden=!B;if(B)bar.innerHTML='<summary><b>Đề bài của Tổ '+b.to+':</b> '+B.ten+' · khu đất '+B.lot[0]+' × '+B.lot[1]+' m</summary><p>'+B.mo+'</p><ul class="plain">'+briefReq(B).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
-  $('ses-who').textContent=B?B.ten:'Chưa nhận đề bài';paintTo();}
+  $('ses-who').textContent=B?B.ten:'Chưa nhận đề bài';paintTo();paintHelp();}
 $('b-ma').value=ses.ma;
 $('b-get').onclick=function(){var to=+$('b-to').value,ma=$('b-ma').value.trim();
   if(!ma){$('b-msg').textContent='Gõ mã đề giáo viên chiếu trên bảng.';$('b-ma').focus();return}
   try{localStorage.setItem(TOK,to)}catch(e){}
   push();model.brief={ma:ma,to:to,id:briefDeal(ma)[to-1]};if(!(model.info.to||'').trim()){model.info.to='Tổ '+to;$('i-to').value=model.info.to}
   save();redraw();$('b-msg').textContent='Đã nhận đề. Sang bước 3, bấm Xoá hết nếu muốn vẽ từ trang trắng.'};
+
+/* ---- dựng giúp bản vẽ theo đề của tổ ---- */
+var HELP={
+ b1:{sp:2.8,back:[['Phòng ngủ 1',3.6],['Phòng ngủ 2',3.6],['Vệ sinh',2.8]],front:[['Phòng khách',6.4],['Bếp',3.6]],main:0,dw:1.2},
+ b2:{sp:2.6,back:[['Phòng ngủ',3.6],['Vệ sinh',2.0],['Bếp',3.4]],front:[['Phòng khách',9]],main:0,dw:1.2},
+ b3:{hD:4.2,sp:1.8,back:[['Vệ sinh',2.4],['Bếp',3.6,3.0]],front:[['Phòng ở',6]],main:0,dw:0.9,md:2.6,mw:4.9},
+ b4:{sp:2.6,back:[['Phòng ngủ',3.4],['Phòng học',3.2],['Vệ sinh',2.4]],front:[['Phòng khách',9]],main:0,dw:1.2},
+ b5:{sp:2.2,back:[['Phòng ngủ',4.0],['Bếp',3.4],['Vệ sinh',2.6]],front:[['Cửa hàng',10]],main:0,dw:1.2},
+ b6:{hD:4.4,sp:2.2,back:[['Vệ sinh',2.2],['Phòng ngủ',5.8]],front:[['Phòng sinh hoạt chung',8]],main:0,dw:1.2},
+ b7:{sp:2.8,back:[['Phòng ngủ 1',3.4],['Phòng ngủ 2',3.2],['Phòng ngủ 3',3.4]],front:[['Vệ sinh',1.8],['Phòng khách',6.0],['Bếp',2.2]],main:1,dw:1.2},
+ b8:{hD:5.4,sp:2.6,back:[['Phòng ngủ',4.2],['Vệ sinh',2.8]],front:[['Phòng khách',4.2],['Bếp',2.8]],main:0,dw:1.2}};
+function helpPlan(B,noItems){var H=HELP[B.id];if(!H)return null;var L=lotOf(B),W=B.lot[0],D=H.hD||B.lot[1],ox=L.x0,oy=L.y0,sp=H.sp,n=Math.max(model.n||0,1000),
+  M={walls:[],ops:[],labels:[],items:[]},fy=(sp+D)/2;
+  function s5(v){return r3(Math.round(v/0.05)*0.05)}
+  function wall(x1,y1,x2,y2){var w={id:'e'+(++n),x1:r3(ox+x1),y1:r3(oy+y1),x2:r3(ox+x2),y2:r3(oy+y2)};M.walls.push(w);return w}
+  function op(w,type,pos,wd){var o={id:'e'+(++n),wall:w.id,type:type,pos:s5(pos),w:wd};if(type==='door'){o.hinge=1;o.side=-1}M.ops.push(o)}
+  function lab(x,y,t){M.labels.push({id:'e'+(++n),x:r3(ox+x),y:r3(oy+y),text:t})}
+  function it(type,x,y,rot){if(!noItems)M.items.push({id:'e'+(++n),type:type,x:s5(ox+x),y:s5(oy+y),rot:rot||0})}
+  function iv(list){var x=0;return list.map(function(r){var o={name:r[0],a:x,b:x+r[1],dx:r[2],vs:RV.test(r[0])};x+=r[1];o.w=r[1];o.c=(o.a+o.b)/2;return o})}
+  var wB=wall(0,0,W,0),wR=wall(W,0,W,D),wF=wall(0,D,W,D),wL=wall(0,0,0,D),wS=wall(0,sp,W,sp),bk=iv(H.back),fr=iv(H.front);
+  bk.slice(1).forEach(function(r){wall(r.a,0,r.a,sp)});
+  var fp=fr.slice(1).map(function(r){return wall(r.a,sp,r.a,D)});
+  bk.forEach(function(r){lab(r.c,sp/2+0.15,r.name);op(wB,'window',r.c,r.vs?0.6:1.2);
+    var best=null;fr.forEach(function(f,i){var lo=Math.max(r.a,f.a),hi=Math.min(r.b,f.b),ov=hi-lo;if(ov<1.3)return;var sc=ov+(i===H.main?100:0)+(f.vs?-50:0);if(!best||sc>best.sc)best={sc:sc,c:(lo+hi)/2}});
+    r.door=r.dx||(best?best.c:r.c);op(wS,'door',r.door,r.vs?0.7:0.8);
+    var left=r.door>r.c;
+    if(RN.test(r.name)){if(sp>=2.6){var bx=left?r.a+1.05:r.b-1.05;it('bed2',bx,1.2,0);if(r.w>=3.2)it('tab',left?bx+1.15:bx-1.15,0.4,0)}else{it('bed2',left?r.a+1.2:r.b-1.2,1.0,left?3:1)}}
+    else if(/học|làm việc/i.test(r.name)){it('desk',r.c,0.75,0);it('ke',left?r.a+0.35:r.b-0.35,sp/2,1)}
+    else if(r.vs){it('toilet',r.a+0.55,0.55,0);it('sink',r.b-0.5,0.4,0)}
+    else if(RB.test(r.name)){it('bepdai',r.a+1.15,0.42,0);if(r.w>=3.2)it('tulanh',r.b-0.55,0.5,0)}});
+  fr.forEach(function(f,i){var main=i===H.main;
+    if(main){var wide=f.w>=4,dx=H.md||(wide?f.a+f.w*0.3:f.c);op(wF,'door',dx,H.dw);if(wide)op(wF,'window',H.mw||f.a+f.w*0.72,1.2);
+      if(f.a===0)op(wL,'window',fy,1.2);else if(f.b===W)op(wR,'window',fy,1.2);lab(f.a+f.w*(wide?0.3:0.5),fy-0.1,f.name)}
+    else{op(wF,'window',f.c,f.vs?0.6:1.2);op(i<H.main?fp[i]:fp[i-1],'door',(D-sp)/2,f.vs?0.7:0.9);lab(f.c,fy-0.1,f.name)}
+    if(B.id==='b3'){it('bed1',4.9,D-0.6,1);it('bed1',4.9,sp+0.7,1);it('desk',0.8,D-0.75,0)}
+    else if(/cửa hàng/i.test(f.name)){it('ke',0.9,sp+0.38,0);it('ke',W-0.9,sp+0.38,0);it('desk',W-1.6,D-0.85,0)}
+    else if(RK.test(f.name)){it('sofa',f.a+f.w*0.7,fy+0.1,0);if(f.w>=6)it('cay',f.b-0.5,D-0.5,0)}
+    else if(f.vs){it('toilet',f.c+0.3,D-0.55,2);it('sink',f.a+0.5,sp+0.42,0)}
+    else if(RB.test(f.name)){if(f.w>=3.4){it('bepdai',f.b-1.15,sp+0.42,0);it('dining',f.c,D-1.2,0)}else it('bepdai',f.b-0.42,fy,1)}});
+  M.n=n;return M}
+function helpNeedPin(){return !!ses.ph&&!gateOpen()&&!gvOpen()}
+function paintHelp(){var B=model.brief&&briefOf(model.brief.id),row=$('b-helprow');if(!row)return;row.hidden=!B;if(!B)return;$('b-helppin').hidden=!helpNeedPin();
+  $('b-helptip').textContent=helpNeedPin()?'Tổ chưa vẽ được? Mời giáo viên gõ mã rồi bấm nút: máy dựng sẵn một bản vẽ đúng đề để tổ sửa tiếp.':'Tổ chưa vẽ được? Bấm nút: máy dựng sẵn một bản vẽ đúng đề để tổ sửa tiếp.'}
+$('b-help').onclick=function(){var B=model.brief&&briefOf(model.brief.id),msg=$('b-helpmsg');if(!B)return;
+  if(helpNeedPin()){if(pinHash($('b-helppin').value)!==ses.ph){msg.textContent='Cần mã của giáo viên để dùng nút này.';$('b-helppin').value='';$('b-helppin').focus();return}$('b-helppin').value=''}
+  var P=helpPlan(B,!!ses.lock);if(!P)return;push();model.walls=P.walls;model.ops=P.ops;model.labels=P.labels;model.items=P.items;model.n=P.n;model.help=1;sel={};redraw();props();save();setTool('select');
+  msg.textContent='Đã dựng bản vẽ gợi ý cho đề này.';location.hash='dung-mat-bang';
+  say('Đã dựng bản vẽ gợi ý theo đề của tổ. Tổ sửa tiếp được: kéo tường, đổi cửa, đổi tên phòng, thêm bớt đồ đạc. Bấm Hoàn tác để trở lại bản vẽ trước đó.')};
+$('b-helppin').addEventListener('keydown',function(e){if(e.key==='Enter')$('b-help').click();e.stopPropagation()});
 
 /* ---- clip mở đầu ---- */
 function clipHtml(u){if(!okUrl(u))return '';var m,src='';
@@ -5956,6 +6015,7 @@ document.querySelectorAll('button[data-mode]').forEach(function(b){b.onclick=fun
 V3.onPick=function(h){sel=h&&h.k?h:{};if(sel.k)setTool('select');redraw();props();
   if(sel.k)say({wall:'Đã chọn một bức tường.',op:'Đã chọn một cửa.',item:'Đã chọn một đồ đạc.'}[sel.k]+' Chỉnh ở ô Thuộc tính.')};
 V3.onCut=function(){redraw()};
+V3.onWalkPick=function(id){var it=model.items.find(function(x){return x.id===id});if(it)techOpen(it)};
 function tourLine(t){return '<polyline id="tourline" pointer-events="none" fill="none" stroke="#E9A23B" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round" points="'+t.pts.map(function(p){return r3(p[0])+','+r3(p[1])}).join(' ')+'" stroke-dasharray="'+r3(t.L)+'" stroke-dashoffset="'+r3(t.L-t.s)+'"/>'}
 V3.onWalk=function(w){var tl=document.getElementById('tourline'),tr=V3.tour&&V3.tour();if(tr&&tl)tl.setAttribute('stroke-dashoffset',r3(tr.L-tr.s));if(tr&&!tl&&w){redraw();return}var el=document.getElementById('walkmark');if(w&&el)el.setAttribute('transform',walkTf(w));else redraw()};
 paintMode();
