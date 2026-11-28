@@ -500,11 +500,11 @@ body[data-view="trang-chu"] .sesbar{display:none}
 .totile .tgo{margin-top:auto;font-size:13px;font-weight:700;color:var(--c)}
 @media (max-width:1000px){.home-to{grid-template-columns:1fr 1fr}}@media (max-width:560px){.home-to{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.totile{transition:none}.totile:hover{transform:none}}
-/* ---- phim mở đầu chạy theo thao tác cuộn ---- */
+/* ---- phim mở đầu tự phát lặp lại ---- */
 body.film .hero{display:none}
 body.film[data-view="trang-chu"] main{padding-top:0}
-.film{height:420vh;margin:0 calc(-1*var(--s5));position:relative}
-.film-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#17324D}
+.film{margin:0 calc(-1*var(--s5));position:relative}
+.film-stage{position:relative;height:calc(100vh - 72px);min-height:420px;max-height:900px;overflow:hidden;background:#17324D}
 .film-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .film-cap{position:absolute;left:clamp(16px,5vw,72px);bottom:clamp(40px,9vh,96px);width:min(540px,calc(100% - 32px))}
 .fc{position:absolute;left:0;bottom:0;width:100%;background:rgba(23,50,77,.93);color:#FFFFFF;border-radius:16px;padding:24px 28px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s;pointer-events:none}
@@ -512,8 +512,10 @@ body.film[data-view="trang-chu"] main{padding-top:0}
 .fc h2{font-size:clamp(24px,2.6vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.01em;color:#FFFFFF;border:0;padding:0;margin:0 0 10px}
 .fc p{margin:0;font-size:17px;line-height:1.55;color:#D5E0EB}.fc .hero-kicker{color:#F2C56F;font-size:14px;margin-bottom:10px}
 .fc .hero-cta{margin:16px 0 0}.fc .btn.big{background:#E9A23B;color:#17324D;border-color:#E9A23B}
+.film-cta{position:absolute;right:clamp(16px,5vw,72px);bottom:clamp(40px,9vh,96px);background:#E9A23B !important;color:#17324D !important;border-color:#E9A23B !important;box-shadow:0 8px 24px rgba(23,50,77,.35)}
+@media (max-width:820px){.film-cta{left:16px;right:auto;bottom:16px}.film-cap{bottom:88px}}
 .film-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(23,50,77,.35)}.film-bar i{display:block;height:100%;width:0;background:#E9A23B}
-.film-skip{position:absolute;right:20px;top:16px;background:rgba(23,50,77,.85);color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:10px}
+.film-skip{position:absolute;right:20px;top:16px;background:rgba(23,50,77,.85);color:#FFFFFF;font:inherit;font-size:14px;font-weight:600;border:0;cursor:pointer;padding:10px 14px;border-radius:10px;min-height:44px}
 .home-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .home-three figure{margin:0;display:flex;flex-direction:column;gap:10px}
 .shot{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:#F3F6F9;border:1px solid var(--border)}
@@ -595,16 +597,17 @@ body.film[data-view="trang-chu"] main{padding-top:0}
 <section class="view" id="v-trang-chu">
   <div class="film" id="film" hidden>
     <div class="film-stage">
-      <video id="film-v" muted playsinline preload="auto" poster="assets/intro-poster.jpg" src="assets/intro.mp4" aria-label="Phim ngắn: từ bản vẽ mặt bằng, tường mọc lên thành ngôi nhà, máy quay đi vào phòng khách rồi lùi ra mô hình cắt"></video>
+      <video id="film-v" muted loop autoplay playsinline preload="auto" poster="assets/intro-poster.jpg" src="assets/intro.mp4" aria-label="Phim ngắn: từ bản vẽ mặt bằng, tường mọc lên thành ngôi nhà, máy quay đi vào phòng khách rồi lùi ra mô hình cắt"></video>
       <div class="film-cap" id="film-cap" aria-live="polite">
-        <div class="fc on" data-a="0" data-b="2.4"><p class="hero-kicker">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</p><h2>Vẽ ngôi nhà của em thành bản vẽ, rồi bước vào bên trong</h2><p>Cuộn xuống để xem một bản vẽ trở thành ngôi nhà.</p></div>
+        <div class="fc on" data-a="0" data-b="2.4"><p class="hero-kicker">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</p><h2>Vẽ ngôi nhà của em thành bản vẽ, rồi bước vào bên trong</h2><p>Xem một bản vẽ mặt bằng trở thành ngôi nhà, rồi tự tay làm điều đó với tổ của em.</p></div>
         <div class="fc" data-a="2.4" data-b="4.2"><h2>Mỗi nét liền đậm là một bức tường</h2><p>Trên mặt bằng, tường bị mặt phẳng cắt đi qua nên được vẽ bằng nét liền đậm. Cửa đi có cung mở, cửa sổ có kí hiệu riêng.</p></div>
         <div class="fc" data-a="4.2" data-b="5.8"><h2>Nhìn từ phía trước là mặt đứng</h2><p>Mặt đứng cho biết hình dáng bên ngoài của ngôi nhà: cửa đi, cửa sổ, chiều cao tường và mái.</p></div>
         <div class="fc" data-a="5.8" data-b="8"><h2>Bước vào trong để kiểm tra bản vẽ</h2><p>Phòng có đủ rộng không, cửa có mở đúng chỗ không? Trong xưởng vẽ, em đi được vào chính ngôi nhà mình vừa vẽ.</p></div>
-        <div class="fc" data-a="8" data-b="99"><h2>Cắt ngang ngôi nhà, nhìn từ trên xuống: đó là mặt bằng</h2><p>Giờ đến lượt tổ em lập mặt bằng cho ngôi nhà của mình.</p><div class="row hero-cta"><a class="btn big" href="#home-groups">Chọn tổ và bắt đầu</a></div></div>
+        <div class="fc" data-a="8" data-b="99"><h2>Cắt ngang ngôi nhà, nhìn từ trên xuống: đó là mặt bằng</h2><p>Giờ đến lượt tổ em lập mặt bằng cho ngôi nhà của mình.</p></div>
       </div>
       <div class="film-bar" aria-hidden="true"><i id="film-prog"></i></div>
-      <a class="film-skip" href="#home-groups">Bỏ qua phim</a>
+      <a class="btn big film-cta" href="#home-groups">Chọn tổ và bắt đầu</a>
+      <button class="film-skip" id="film-pause" aria-pressed="false">Tạm dừng phim</button>
     </div>
   </div>
   <div class="hero">
@@ -5956,20 +5959,19 @@ function paintHome(){var el=$('home-to');if(!el)return;var ids=ses.ma?briefDeal(
     if(ses.ma){$('b-ma').value=ses.ma;if(!(model.brief&&model.brief.ma===ses.ma&&+model.brief.to===k))$('b-get').click()}
     paintTo();paintHome();location.hash='nhiem-vu'}})}
 
-/* ---- trang mở đầu: phim chạy theo thao tác cuộn ---- */
+/* ---- trang mở đầu: phim tự phát lặp lại, chữ đổi theo cảnh ---- */
 var HIMG={b1:'nha-ong',b6:'nha-vuon',b7:'nha-ba-phong-ngu',b8:'mo-hinh-cat'};
-(function(){var F=$('film'),V=$('film-v');if(!F||!V)return;var ok=false,cur=0,tgt=0,raf=0,caps=F.querySelectorAll('.fc'),bar=$('film-prog');
+(function(){var F=$('film'),V=$('film-v');if(!F||!V)return;var ok=false,caps=F.querySelectorAll('.fc'),bar=$('film-prog'),pb=$('film-pause'),user=false;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  function on(){if(ok)return;ok=true;F.hidden=false;document.body.classList.add('film');try{V.pause()}catch(e){}measure()}
+  function play(){if(user||document.body.dataset.view!=='trang-chu')return;var q=V.play();if(q&&q.catch)q.catch(function(){})}
+  function on(){if(ok)return;ok=true;F.hidden=false;document.body.classList.add('film');play();tick()}
   function off(){ok=false;F.hidden=true;document.body.classList.remove('film')}
   V.addEventListener('loadedmetadata',on);V.addEventListener('error',off);if(V.readyState>=1)on();
-  function measure(){if(!ok||document.body.dataset.view!=='trang-chu')return;var r=F.getBoundingClientRect(),span=r.height-innerHeight,p=span>0?Math.min(1,Math.max(0,-r.top/span)):0,d=V.duration||10;
-    tgt=p*(d-0.05);bar.style.width=(p*100).toFixed(1)+'%';if(!raf)raf=requestAnimationFrame(step)}
-  function step(){raf=0;cur+=(tgt-cur)*0.22;if(Math.abs(tgt-cur)<0.01)cur=tgt;
-    if(Math.abs(V.currentTime-cur)>0.02&&!V.seeking){try{V.currentTime=cur}catch(e){}}
-    caps.forEach(function(c){c.classList.toggle('on',cur>=+c.dataset.a&&cur<+c.dataset.b)});
-    if(cur!==tgt||V.seeking)raf=requestAnimationFrame(step)}
-  window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',measure);window.addEventListener('hashchange',function(){setTimeout(measure,50)});
+  function tick(){if(!ok)return;var t=V.currentTime,d=V.duration||10;bar.style.width=(t/d*100).toFixed(1)+'%';
+    caps.forEach(function(c){c.classList.toggle('on',t>=+c.dataset.a&&t<+c.dataset.b)});requestAnimationFrame(tick)}
+  pb.onclick=function(){user=!V.paused;if(user)V.pause();else{user=false;play()}pb.textContent=user?'Phát tiếp':'Tạm dừng phim';pb.setAttribute('aria-pressed',user?'true':'false')};
+  window.addEventListener('hashchange',function(){setTimeout(function(){if(document.body.dataset.view==='trang-chu')play();else V.pause()},60)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)V.pause();else play()});
   document.querySelectorAll('a[href="#home-groups"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=$('home-groups');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})})})();
 document.querySelectorAll('.home-three img').forEach(function(i){i.addEventListener('error',function(){var f=i.closest('figure');if(f)f.querySelector('.shot').style.display='none'})});
 
