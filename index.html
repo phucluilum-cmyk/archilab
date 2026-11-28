@@ -466,6 +466,96 @@ body.lock-nt .tool[data-tool="item"],body.lock-nt .cat,body.lock-nt .matcard{dis
 .check input{margin-top:3px;width:18px;height:18px;flex:none}
 #v-giao-vien.gvlocked>*:not(.gvgate):not(.gvmode){display:none !important}
 .gvgate{max-width:560px}
+
+/* ---- trang mở đầu ---- */
+.homelink{color:inherit;text-decoration:none}
+.hero-text .small a{color:var(--navy,#17324D);font-weight:600}
+body[data-view="trang-chu"] .sesbar{display:none}
+#v-trang-chu{gap:var(--s6,32px)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding:24px 0 8px}
+.hero-kicker{font-size:14px;font-weight:700;color:var(--teal,#087E83);margin:0 0 12px}
+.hero h2{font-size:clamp(30px,3.6vw,50px);line-height:1.12;font-weight:800;letter-spacing:-.02em;color:var(--navy,#17324D);border:0;padding:0;margin:0 0 16px;max-width:15em}
+.hero-lead{font-size:18px;line-height:1.6;max-width:34em;margin:0 0 24px}
+.hero-cta{gap:12px;margin-bottom:16px}
+.btn.big{padding:14px 24px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center}
+.hero-plan{margin:0}.hero-plan .sheet{box-shadow:0 12px 32px rgba(23,50,77,.14);padding:8px}.hero-plan figcaption{font-size:13px;color:var(--fg-muted);margin-top:8px}
+.home-block{background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-card);padding:24px}
+.home-block h3{font-size:20px;margin:0 0 16px}
+.home-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-steps a{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;text-decoration:none;color:var(--fg);padding:12px;border-radius:var(--r);border:1px solid var(--border);height:100%;transition:border-color .15s,background .15s}
+.home-steps a:hover{border-color:var(--navy,#17324D);background:var(--bg)}
+.home-steps .n{grid-row:1/3;width:36px;height:36px;border-radius:50%;background:var(--navy,#17324D);color:#FFFFFF;font-weight:800;display:grid;place-items:center}
+.home-steps b{font-size:16px;align-self:center}.home-steps a>span:last-child{grid-column:2;font-size:14px;color:var(--fg-muted)}
+.home-two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+.keys{display:grid;grid-template-columns:max-content 1fr;gap:10px 20px;margin:0;font-size:15px}.keys dt{font-weight:700;color:var(--navy,#17324D)}.keys dd{margin:0}
+@media (max-width:1000px){.hero,.home-two{grid-template-columns:1fr;gap:24px}.home-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.home-steps{grid-template-columns:1fr}.keys{grid-template-columns:1fr;gap:2px 0}.keys dd{margin-bottom:10px}}
+#home-tonote{margin:-8px 0 16px}
+.home-to{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.totile{--c:#17324D;display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:16px;border-radius:var(--r);border:1px solid var(--border);border-top:6px solid var(--c);background:#FFFFFF;cursor:pointer;font:inherit;color:var(--fg);min-height:132px;transition:transform .15s,box-shadow .15s}
+.totile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,50,77,.12)}.totile:active{transform:none}
+.totile[data-k="1"]{--c:#BE123C}.totile[data-k="2"]{--c:#0369A1}.totile[data-k="3"]{--c:#4D7C0F}.totile[data-k="4"]{--c:#B45309}
+.totile .tn{font-size:22px;font-weight:800;color:var(--c)}.totile .tb{font-weight:700}.totile .tl{font-size:13px;color:var(--fg-muted)}
+.totile .tme{margin-top:auto;font-size:12px;font-weight:700;color:#FFFFFF;background:var(--c);border-radius:999px;padding:2px 10px}
+.totile .tgo{margin-top:auto;font-size:13px;font-weight:700;color:var(--c)}
+@media (max-width:1000px){.home-to{grid-template-columns:1fr 1fr}}@media (max-width:560px){.home-to{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.totile{transition:none}.totile:hover{transform:none}}
+/* ---- phim mở đầu chạy theo thao tác cuộn ---- */
+body.film .hero{display:none}
+body.film[data-view="trang-chu"] main{padding-top:0}
+.film{height:420vh;margin:0 calc(-1*var(--s5));position:relative}
+.film-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#17324D}
+.film-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film-cap{position:absolute;left:clamp(16px,5vw,72px);bottom:clamp(40px,9vh,96px);width:min(540px,calc(100% - 32px))}
+.fc{position:absolute;left:0;bottom:0;width:100%;background:rgba(23,50,77,.93);color:#FFFFFF;border-radius:16px;padding:24px 28px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s;pointer-events:none}
+.fc.on{opacity:1;transform:none;pointer-events:auto}
+.fc h2{font-size:clamp(24px,2.6vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.01em;color:#FFFFFF;border:0;padding:0;margin:0 0 10px}
+.fc p{margin:0;font-size:17px;line-height:1.55;color:#D5E0EB}.fc .hero-kicker{color:#F2C56F;font-size:14px;margin-bottom:10px}
+.fc .hero-cta{margin:16px 0 0}.fc .btn.big{background:#E9A23B;color:#17324D;border-color:#E9A23B}
+.film-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(23,50,77,.35)}.film-bar i{display:block;height:100%;width:0;background:#E9A23B}
+.film-skip{position:absolute;right:20px;top:16px;background:rgba(23,50,77,.85);color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:10px}
+.home-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.home-three figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.shot{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:#F3F6F9;border:1px solid var(--border)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.home-three figure:hover .shot img{transform:scale(1.03)}
+.home-three figcaption{font-size:14px;line-height:1.5;color:var(--fg-muted)}.home-three figcaption b{display:block;font-size:17px;color:var(--fg);margin-bottom:2px}
+.totile .timg{width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#F3F6F9}.totile .timg img{width:100%;height:100%;object-fit:contain;display:block}
+@media (max-width:1000px){.home-three{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fc,.shot img{transition:none}}
+/* ---- xưởng vẽ vừa một màn hình: trang không cuộn, bản vẽ và ô Thuộc tính luôn nằm cạnh nhau ---- */
+@media screen and (min-width:1101px) and (min-height:600px){
+  body[data-view="dung-mat-bang"]{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+  body[data-view="dung-mat-bang"] footer,body[data-view="dung-mat-bang"] .stepbar,body[data-view="dung-mat-bang"] .top .sub,#v-dung-mat-bang>h2{display:none}
+  body[data-view="dung-mat-bang"] .top{padding:6px var(--s5)}
+  body[data-view="dung-mat-bang"] .sesbar{padding:4px var(--s5)}
+  body[data-view="dung-mat-bang"] main{flex:1 1 auto;min-height:0;max-width:none;width:100%;padding:8px 12px;display:flex}
+  #v-dung-mat-bang.on{flex:1 1 auto;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+  #v-dung-mat-bang>.coach,#v-dung-mat-bang>.brief{grid-column:1/-1;max-height:38vh;overflow:auto}
+  #v-dung-mat-bang:has(>.brief:not([hidden]))>.coach:not(.on){grid-column:1}
+  #v-dung-mat-bang:has(>.coach:not(.on))>.brief{grid-column:2}
+  #v-dung-mat-bang>.coach:not(.on){padding:6px 12px}
+  #v-dung-mat-bang>.brief{padding:8px 12px}
+  #v-dung-mat-bang>.editor{grid-column:1/-1;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr);gap:12px}
+  #v-dung-mat-bang .editor>.tools,#v-dung-mat-bang .editor>.stack:last-child{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
+  #v-dung-mat-bang .editor>.stack:nth-child(2){min-height:0;gap:8px}
+  #v-dung-mat-bang .panes{flex:1 1 auto;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr);gap:12px}
+  #v-dung-mat-bang .pane{min-height:0;gap:6px}
+  #v-dung-mat-bang .pane-plan .sheet{flex:1 1 auto;min-height:0;display:flex}
+  #v-dung-mat-bang #ed{width:100%;height:100%;max-height:none}
+  #v-dung-mat-bang .stage3d,#v-dung-mat-bang .stage3d.walking,#v-dung-mat-bang .panes[data-mode="3d"] .stage3d{aspect-ratio:auto;flex:1 1 auto;min-height:120px;max-height:none}
+  #v-dung-mat-bang .pane-3d>p.small{display:none}
+  #v-dung-mat-bang .explain{font-size:13px;padding:6px 10px;max-height:4.6em;overflow:auto}
+  #v-dung-mat-bang .panes[data-mode="split"] .explain{display:none}
+  #v-dung-mat-bang .status{min-height:32px;padding:4px 12px}
+  #v-dung-mat-bang .pane-3d>.seg{gap:4px}
+  #v-dung-mat-bang .pane-3d>.seg button{min-height:34px;padding:4px 9px;font-size:13px}
+  #v-dung-mat-bang .cutbox{gap:4px 8px;font-size:13px;flex-wrap:nowrap}
+  #v-dung-mat-bang .cutbox .sel{min-height:34px;padding:2px 6px;font-size:13px;min-width:0;flex:0 1 190px}
+  #v-dung-mat-bang .cutbox input[type=range]{flex:1 1 60px;min-width:50px;width:auto}
+  #v-dung-mat-bang .cutbox b{white-space:nowrap}
+  #v-dung-mat-bang .panes[data-mode="split"] .cutbox label{display:none}
+  #v-dung-mat-bang .pcap{font-size:12px}
+}
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
@@ -474,7 +564,7 @@ body.lock-nt .tool[data-tool="item"],body.lock-nt .cat,body.lock-nt .matcard{dis
 <header class="top">
   <div class="brand">
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#D8EFEF"/><path d="M8 20 20 10l12 10v11H8z" fill="#F3E9DA" stroke="#0B6E6E" stroke-width="2" stroke-linejoin="round"/><path d="M16 31v-7h8v7" fill="none" stroke="#0B6E6E" stroke-width="2"/><path d="M8 20 20 10l12 10" fill="none" stroke="#C4643F" stroke-width="2.5" stroke-linejoin="round"/></svg>
-    <div><h1>Xưởng vẽ mặt bằng nhà</h1>
+    <div><h1><a href="#trang-chu" class="homelink">Xưởng vẽ mặt bằng nhà</a></h1>
     <div class="sub">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng · Làm việc theo tổ</div></div>
   </div>
   <nav class="steps" aria-label="Các bước của bài học">
@@ -501,6 +591,80 @@ body.lock-nt .tool[data-tool="item"],body.lock-nt .cat,body.lock-nt .matcard{dis
 </div>
 
 <main id="noi-dung">
+<!-- ===== TRANG MỞ ĐẦU ===== -->
+<section class="view" id="v-trang-chu">
+  <div class="film" id="film" hidden>
+    <div class="film-stage">
+      <video id="film-v" muted playsinline preload="auto" poster="assets/intro-poster.jpg" src="assets/intro.mp4" aria-label="Phim ngắn: từ bản vẽ mặt bằng, tường mọc lên thành ngôi nhà, máy quay đi vào phòng khách rồi lùi ra mô hình cắt"></video>
+      <div class="film-cap" id="film-cap" aria-live="polite">
+        <div class="fc on" data-a="0" data-b="2.4"><p class="hero-kicker">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</p><h2>Vẽ ngôi nhà của em thành bản vẽ, rồi bước vào bên trong</h2><p>Cuộn xuống để xem một bản vẽ trở thành ngôi nhà.</p></div>
+        <div class="fc" data-a="2.4" data-b="4.2"><h2>Mỗi nét liền đậm là một bức tường</h2><p>Trên mặt bằng, tường bị mặt phẳng cắt đi qua nên được vẽ bằng nét liền đậm. Cửa đi có cung mở, cửa sổ có kí hiệu riêng.</p></div>
+        <div class="fc" data-a="4.2" data-b="5.8"><h2>Nhìn từ phía trước là mặt đứng</h2><p>Mặt đứng cho biết hình dáng bên ngoài của ngôi nhà: cửa đi, cửa sổ, chiều cao tường và mái.</p></div>
+        <div class="fc" data-a="5.8" data-b="8"><h2>Bước vào trong để kiểm tra bản vẽ</h2><p>Phòng có đủ rộng không, cửa có mở đúng chỗ không? Trong xưởng vẽ, em đi được vào chính ngôi nhà mình vừa vẽ.</p></div>
+        <div class="fc" data-a="8" data-b="99"><h2>Cắt ngang ngôi nhà, nhìn từ trên xuống: đó là mặt bằng</h2><p>Giờ đến lượt tổ em lập mặt bằng cho ngôi nhà của mình.</p><div class="row hero-cta"><a class="btn big" href="#home-groups">Chọn tổ và bắt đầu</a></div></div>
+      </div>
+      <div class="film-bar" aria-hidden="true"><i id="film-prog"></i></div>
+      <a class="film-skip" href="#home-groups">Bỏ qua phim</a>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="hero-text">
+      <p class="hero-kicker">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</p>
+      <h2>Vẽ ngôi nhà của em thành bản vẽ, rồi bước vào bên trong</h2>
+      <p class="hero-lead">Tổ em đọc một mặt bằng mẫu, tự dựng mặt bằng trên lưới 1 mét và thấy ngay ngôi nhà đó hiện lên trong không gian 3D. Vẽ sai quy ước, máy chỉ ra chỗ cần sửa.</p>
+      <div class="row hero-cta"><a class="btn big" href="#nhiem-vu" data-v="nhiem-vu">Bắt đầu bài học</a><a class="btn ghost big" href="#dung-mat-bang" data-v="dung-mat-bang">Vào thẳng xưởng vẽ</a></div>
+      <p class="small"><a href="#giao-vien" data-v="giao-vien">Dành cho giáo viên: thiết lập buổi học, bốc đề, theo dõi các tổ</a></p>
+    </div>
+    <figure class="hero-plan"><div class="sheet"><svg id="home-plan" role="img" aria-label="Mặt bằng nhà mẫu một tầng có ghi kích thước"></svg></div><figcaption>Mặt bằng nhà mẫu, tỉ lệ 1:100. Ở bước 2 em sẽ tập đọc bản vẽ này.</figcaption></figure>
+  </div>
+  <div class="home-block">
+    <h3>Từ nét vẽ đến ngôi nhà</h3>
+    <p class="small" style="margin:-8px 0 16px">Cùng một căn nhà, ba cách nhìn. Trong xưởng vẽ, sửa ở bản vẽ thì hai hình còn lại đổi theo.</p>
+    <div class="home-three">
+      <figure><div class="shot"><img src="assets/nha-tu-tren.webp" alt="Căn nhà nhìn thẳng từ trên xuống sau khi bỏ mái, thấy rõ các phòng và đồ đạc" loading="lazy"></div><figcaption><b>Mặt bằng</b>Nhìn từ trên xuống sau khi cắt ngang: thấy vị trí tường, cửa, đồ đạc của từng phòng.</figcaption></figure>
+      <figure><div class="shot"><img src="assets/mo-hinh-cat.webp" alt="Mô hình ba chiều của căn nhà bị cắt ngang, nhìn chéo từ trên cao" loading="lazy"></div><figcaption><b>Mô hình cắt</b>Nhìn chéo vào phần nhà còn lại: thấy thêm chiều cao tường và bệ cửa sổ.</figcaption></figure>
+      <figure><div class="shot"><img src="assets/phong-khach.webp" alt="Phòng khách nhìn ngang tầm mắt: ghế sofa, bàn trà, kệ ti vi và cửa sổ lớn" loading="lazy"></div><figcaption><b>Đi vào nhà</b>Đứng trong phòng, bấm vào một món đồ để đọc bản vẽ hình chiếu của nó.</figcaption></figure>
+    </div>
+  </div>
+  <div class="home-block" id="home-groups">
+    <h3>Không gian của từng tổ</h3>
+    <p class="small" id="home-tonote"></p>
+    <div class="home-to" id="home-to"></div>
+  </div>
+  <div class="home-block">
+    <h3>Bốn bước của bài học</h3>
+    <ol class="home-steps">
+      <li><a href="#nhiem-vu" data-v="nhiem-vu"><span class="n">1</span><b>Nhiệm vụ</b><span>Xem clip mở đầu, chọn tổ và nhận đề bài riêng của tổ.</span></a></li>
+      <li><a href="#doc-ban-ve" data-v="doc-ban-ve"><span class="n">2</span><b>Đọc bản vẽ</b><span>Tập đọc mặt bằng, mặt đứng, mặt cắt của nhà mẫu và trả lời câu hỏi.</span></a></li>
+      <li><a href="#dung-mat-bang" data-v="dung-mat-bang"><span class="n">3</span><b>Dựng mặt bằng</b><span>Vẽ tường, đặt cửa, ghi tên phòng, xếp đồ đạc và đi vào ngôi nhà.</span></a></li>
+      <li><a href="#kiem-tra" data-v="kiem-tra"><span class="n">4</span><b>Kiểm tra và đánh giá</b><span>Máy kiểm tra bản vẽ theo quy ước, tổ tự đánh giá và xuất bản vẽ.</span></a></li>
+    </ol>
+  </div>
+  <div class="home-two">
+    <div class="home-block">
+      <h3>Cách điều khiển trong xưởng vẽ</h3>
+      <dl class="keys">
+        <dt>Vẽ tường</dt><dd>Chọn Vẽ tường, nhấn giữ chuột trên lưới rồi kéo.</dd>
+        <dt>Đặt cửa</dt><dd>Chọn Cửa đi hoặc Cửa sổ, bấm lên một bức tường.</dd>
+        <dt>Sửa chi tiết</dt><dd>Chọn Chọn, di chuyển, bấm vào chi tiết; số đo hiện ở ô Thuộc tính bên phải.</dd>
+        <dt>Xoay mô hình 3D</dt><dd>Kéo chuột để xoay, lăn chuột để phóng to.</dd>
+        <dt>Đi vào nhà</dt><dd>Bấm Đi vào nhà, dùng phím mũi tên hoặc W A S D; kéo chuột để nhìn quanh.</dd>
+        <dt>Xem bản vẽ đồ vật</dt><dd>Khi đang ở trong nhà, bấm vào một món đồ.</dd>
+        <dt>Làm lại</dt><dd>Ctrl + Z để hoàn tác, phím Delete để xoá chi tiết đang chọn.</dd>
+      </dl>
+    </div>
+    <div class="home-block">
+      <h3>Sau bài học, em làm được</h3>
+      <ul class="plain">
+        <li>Đọc được mặt bằng, mặt đứng và mặt cắt của một ngôi nhà đơn giản.</li>
+        <li>Lập được mặt bằng đúng quy ước: nét vẽ, kí hiệu cửa, trục tường, kích thước.</li>
+        <li>Đọc được bản vẽ hình chiếu vuông góc của một đồ vật trong nhà.</li>
+        <li>Giải thích được vì sao cắt ngôi nhà bằng mặt phẳng ngang thì được mặt bằng.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 1. NHIỆM VỤ ===== -->
 <section class="view" id="v-nhiem-vu">
   <div class="cols">
@@ -4837,7 +5001,7 @@ function undo(){if(!hist.length){say('Không còn bước nào để hoàn tác.
 function say(t){$('status').textContent=t}
 
 /* ---- điều hướng ---- */
-var VIEWS=['nhiem-vu','doc-ban-ve','dung-mat-bang','kiem-tra','giao-vien'];
+var VIEWS=['trang-chu','nhiem-vu','doc-ban-ve','dung-mat-bang','kiem-tra','giao-vien'];
 var SNAME={'nhiem-vu':'Nhiệm vụ','doc-ban-ve':'Đọc bản vẽ','dung-mat-bang':'Dựng mặt bằng','kiem-tra':'Kiểm tra và đánh giá'},SORD=['nhiem-vu','doc-ban-ve','dung-mat-bang','kiem-tra'];
 function stepBar(v){var old=document.getElementById('stepbar');if(old)old.remove();var i=SORD.indexOf(v);
   document.querySelectorAll('.steps a').forEach(function(a){a.classList.toggle('done',i>=0&&SORD.indexOf(a.dataset.v)<i&&SORD.indexOf(a.dataset.v)>=0)});
@@ -4846,17 +5010,17 @@ function stepBar(v){var old=document.getElementById('stepbar');if(old)old.remove
   el.innerHTML=(i>0?'<a class="btn ghost" href="#'+SORD[i-1]+'" data-v="'+SORD[i-1]+'">'+L+'Quay lại: '+SNAME[SORD[i-1]]+'</a>':'<span></span>')+'<span class="mid">Bước '+(i+1)+' trên 4: '+SNAME[v]+'</span>'+
     (i<3?'<a class="btn" href="#'+SORD[i+1]+'" data-v="'+SORD[i+1]+'">Tiếp theo: '+SNAME[SORD[i+1]]+R+'</a>':'<span></span>');
   $('v-'+v).appendChild(el)}
-function show(v){if(VIEWS.indexOf(v)<0)v='nhiem-vu';
+function show(v){if(VIEWS.indexOf(v)<0)v='trang-chu';
   VIEWS.forEach(function(x){$('v-'+x).classList.toggle('on',x===v)});document.body.dataset.view=v;stepBar(v);
   document.querySelectorAll('.steps a').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='kiem-tra')renderCheck();window.scrollTo(0,0)}
+  if(v==='kiem-tra')renderCheck();if(v==='trang-chu'&&typeof paintHome==='function')paintHome();window.scrollTo(0,0)}
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-v]');if(a)show(a.dataset.v)});
 window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
 
 /* ---- bước 1, 2: bản vẽ mẫu ---- */
 var SA=analyze(SAMPLE);
 function roomName(i){if(i===0)return 'bên ngoài nhà';var r=SA.rooms.find(function(r){return r.id===i});return r?r.name:'?'}
-$('preview').setAttribute('viewBox',fitBox(SAMPLE));$('preview').innerHTML=draw(SAMPLE,{dims:true});
+$('preview').setAttribute('viewBox',fitBox(SAMPLE));$('preview').innerHTML=draw(SAMPLE,{dims:true});$('home-plan').setAttribute('viewBox',fitBox(SAMPLE));$('home-plan').innerHTML=draw(SAMPLE,{dims:true});
 function readDraw(){$('readplan').setAttribute('viewBox',fitBox(SAMPLE));
   $('readplan').innerHTML=draw(SAMPLE,{dims:$('r-dims').checked,labels:$('r-labels').checked,sel:readSel,extra:cutMarks(SAMPLE,2.5,'A')})}
 var readSel={};
@@ -5360,7 +5524,7 @@ var V3=(function(){
   cv.addEventListener('pointerup',function(e){var d=drag;drag=null;if(!d||Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>5)return;
     var r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
     var hit=ray.intersectObjects(root.children,false).find(function(h){return h.object.userData.k&&planes.every(function(p){return p.distanceToPoint(h.point)>=-1e-3})});
-    if(walk.on){if(tour)return;if(hit&&hit.object.userData.k==='item'&&hit.distance<8){keys={};api.onWalkPick(hit.object.userData.id)}return}
+    if(walk.on){if(tour&&tour.done)return;if(hit&&hit.object.userData.k==='item'&&hit.distance<8){if(tour&&!tour.paused){tour.paused=true;$('tourpause').textContent='Đi tiếp'}keys={};api.onWalkPick(hit.object.userData.id)}return}
     api.onPick(hit?{k:hit.object.userData.k,id:hit.object.userData.id}:{})});
   cv.addEventListener('wheel',function(e){if(walk.on)return;e.preventDefault();orb.r=Math.max(4,Math.min(80,orb.r*(1+e.deltaY*0.0012)));dirty=true},{passive:false});
   /* nút góc nhìn, kiểu cắt */
@@ -5783,6 +5947,32 @@ $('b-help').onclick=function(){var B=model.brief&&briefOf(model.brief.id),msg=$(
   say('Đã dựng bản vẽ gợi ý theo đề của tổ. Tổ sửa tiếp được: kéo tường, đổi cửa, đổi tên phòng, thêm bớt đồ đạc. Bấm Hoàn tác để trở lại bản vẽ trước đó.')};
 $('b-helppin').addEventListener('keydown',function(e){if(e.key==='Enter')$('b-help').click();e.stopPropagation()});
 
+/* ---- trang mở đầu: lối vào của từng tổ ---- */
+function paintHome(){var el=$('home-to');if(!el)return;var ids=ses.ma?briefDeal(ses.ma):null,cur=0;try{cur=+((model.brief&&model.brief.to)||localStorage.getItem(TOK)||0)}catch(e){}
+  $('home-tonote').textContent=ids?'Mã đề '+ses.ma+'. Bấm vào tổ của em để nhận đề và bắt đầu. Mỗi máy dùng cho một tổ.':'Giáo viên chưa phát mã đề. Em vẫn có thể chọn tổ để vào làm quen; đề bài sẽ nhận sau ở bước 1.';
+  el.innerHTML=[1,2,3,4].map(function(k){var B=ids&&briefOf(ids[k-1]);
+    var im=B?(HIMG[B.id]||'nha-tu-tren'):'nha-tu-tren';return '<button class="totile" data-k="'+k+'"><span class="timg"><img src="assets/'+im+'.webp" alt="" loading="lazy" onerror="this.parentNode.remove()"></span><span class="tn">Tổ '+k+'</span>'+(B?'<span class="tb">'+B.ten+'</span><span class="tl">Khu đất '+B.lot[0]+' × '+B.lot[1]+' m</span>':'<span class="tl">Chưa có đề bài</span>')+(cur===k?'<span class="tme">Tổ của máy này</span>':'<span class="tgo">Vào không gian của tổ</span>')+'</button>'}).join('');
+  el.querySelectorAll('.totile').forEach(function(b){b.onclick=function(){var k=+b.dataset.k;try{localStorage.setItem(TOK,k)}catch(e){}$('b-to').value=k;
+    if(ses.ma){$('b-ma').value=ses.ma;if(!(model.brief&&model.brief.ma===ses.ma&&+model.brief.to===k))$('b-get').click()}
+    paintTo();paintHome();location.hash='nhiem-vu'}})}
+
+/* ---- trang mở đầu: phim chạy theo thao tác cuộn ---- */
+var HIMG={b1:'nha-ong',b6:'nha-vuon',b7:'nha-ba-phong-ngu',b8:'mo-hinh-cat'};
+(function(){var F=$('film'),V=$('film-v');if(!F||!V)return;var ok=false,cur=0,tgt=0,raf=0,caps=F.querySelectorAll('.fc'),bar=$('film-prog');
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function on(){if(ok)return;ok=true;F.hidden=false;document.body.classList.add('film');try{V.pause()}catch(e){}measure()}
+  function off(){ok=false;F.hidden=true;document.body.classList.remove('film')}
+  V.addEventListener('loadedmetadata',on);V.addEventListener('error',off);if(V.readyState>=1)on();
+  function measure(){if(!ok||document.body.dataset.view!=='trang-chu')return;var r=F.getBoundingClientRect(),span=r.height-innerHeight,p=span>0?Math.min(1,Math.max(0,-r.top/span)):0,d=V.duration||10;
+    tgt=p*(d-0.05);bar.style.width=(p*100).toFixed(1)+'%';if(!raf)raf=requestAnimationFrame(step)}
+  function step(){raf=0;cur+=(tgt-cur)*0.22;if(Math.abs(tgt-cur)<0.01)cur=tgt;
+    if(Math.abs(V.currentTime-cur)>0.02&&!V.seeking){try{V.currentTime=cur}catch(e){}}
+    caps.forEach(function(c){c.classList.toggle('on',cur>=+c.dataset.a&&cur<+c.dataset.b)});
+    if(cur!==tgt||V.seeking)raf=requestAnimationFrame(step)}
+  window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',measure);window.addEventListener('hashchange',function(){setTimeout(measure,50)});
+  document.querySelectorAll('a[href="#home-groups"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=$('home-groups');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})})})();
+document.querySelectorAll('.home-three img').forEach(function(i){i.addEventListener('error',function(){var f=i.closest('figure');if(f)f.querySelector('.shot').style.display='none'})});
+
 /* ---- clip mở đầu ---- */
 function clipHtml(u){if(!okUrl(u))return '';var m,src='';
   if((m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/)))src='https://www.youtube-nocookie.com/embed/'+m[1];
@@ -6019,7 +6209,7 @@ V3.onWalkPick=function(id){var it=model.items.find(function(x){return x.id===id}
 function tourLine(t){return '<polyline id="tourline" pointer-events="none" fill="none" stroke="#E9A23B" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round" points="'+t.pts.map(function(p){return r3(p[0])+','+r3(p[1])}).join(' ')+'" stroke-dasharray="'+r3(t.L)+'" stroke-dashoffset="'+r3(t.L-t.s)+'"/>'}
 V3.onWalk=function(w){var tl=document.getElementById('tourline'),tr=V3.tour&&V3.tour();if(tr&&tl)tl.setAttribute('stroke-dashoffset',r3(tr.L-tr.s));if(tr&&!tl&&w){redraw();return}var el=document.getElementById('walkmark');if(w&&el)el.setAttribute('transform',walkTf(w));else redraw()};
 paintMode();
-setTool('wall');redraw();props();show(location.hash.slice(1)||'nhiem-vu');
+setTool('wall');redraw();props();show(location.hash.slice(1));
 if(mode!=='plan')V3.enter(false);
 })();
 </script>
