@@ -701,6 +701,12 @@ body.film[data-view="trang-chu"] main{padding-top:0}
           <div class="row"><input id="b-helppin" type="password" inputmode="numeric" autocomplete="off" placeholder="Mã của giáo viên" aria-label="Mã của giáo viên" style="width:170px" hidden><button class="btn ghost" id="b-help">Dựng giúp bản vẽ theo đề</button></div>
           <p class="small" id="b-helpmsg" aria-live="polite"></p>
         </div>
+        <div class="helprow" id="b-airow" hidden>
+          <p class="small">Muốn tham khảo trợ lí AI về danh sách phòng? Bấm nút để máy soạn sẵn câu lệnh theo đề của tổ, rồi chép sang công cụ AI mà thầy cô cho phép. AI chỉ gợi ý: tổ đối chiếu với khu đất, tự quyết định và ghi vào mục "Nhật kí dùng AI" của Phiếu học tập số 2.</p>
+          <div class="row"><button class="btn ghost" id="b-ai">Tạo câu lệnh hỏi AI</button><button class="btn ghost" id="b-aicopy" hidden>Sao chép câu lệnh</button></div>
+          <textarea id="b-aitext" rows="7" readonly hidden aria-label="Câu lệnh hỏi AI theo đề của tổ" style="width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--border);border-radius:var(--r)"></textarea>
+          <p class="small" id="b-aimsg" aria-live="polite"></p>
+        </div>
       </div>
       <div class="card">
         <h3>Sau bài học, em làm được</h3>
@@ -1038,6 +1044,10 @@ body.film[data-view="trang-chu"] main{padding-top:0}
             <td class="kl">Vật liệu</td><td class="kl">Tỉ lệ</td><td class="kl">Bài số</td></tr>
           <tr><td><input id="i-vl" aria-label="Vật liệu" placeholder=""></td><td class="kv">1:100</td><td><input id="i-bai" aria-label="Bài số" placeholder="15"></td></tr>
         </table>
+      </div>
+      <div class="row noprint" style="justify-content:flex-end;align-items:flex-end;margin-top:var(--s2)">
+        <label class="field"><span class="label">Khai báo sử dụng AI</span><select id="i-ai"><option value="">Chưa khai báo</option><option value="khong">Không dùng AI</option><option value="co">Có dùng AI</option></select></label>
+        <label class="field" id="f-aiviec" hidden><span class="label">Tổ dùng AI vào việc gì?</span><input id="i-aiviec" maxlength="70" placeholder="Ví dụ: tham khảo danh sách phòng, tổ đã đối chiếu lại" style="width:340px;max-width:100%"></label>
       </div>
       <p class="small noprint">Phòng tô xanh nhạt là phòng đạt, tô đỏ nhạt và có chữ "cần sửa" là phòng còn thiếu cửa đi hoặc chưa đi tới được.</p>
     </div>
@@ -5302,6 +5312,8 @@ function props(){var el=$('props');
 
 /* ---- bước 4: kiểm tra ---- */
 var KTF=['ten','to','lop','ngay','kt','ngaykt','truong','vl','bai'];
+(function(){var a=$('i-ai'),v=$('i-aiviec'),f=$('f-aiviec');a.value=model.info.ai||'';v.value=model.info.aiviec||'';f.hidden=a.value!=='co';a.onchange=function(){model.info.ai=this.value;f.hidden=this.value!=='co';save()};v.oninput=function(){model.info.aiviec=this.value;save()}})();
+function aiLine(I){return 'Khai báo sử dụng AI: '+(I.ai==='co'?'có dùng'+(I.aiviec?' ('+I.aiviec+')':''):I.ai==='khong'?'không dùng':'chưa khai báo')}
 KTF.forEach(function(k){var i=$('i-'+k);i.value=model.info[k]||'';i.oninput=function(){model.info[k]=this.value;save();renderCheck(true)}});
 function renderCheck(keepSheet){var a=analyze(model),cs=runChecks(model,a).concat(briefChecks(model,a));
   if(!keepSheet){var bad={},texts=a.rooms.map(function(r){var b=!r.doors||!r.reach;if(b)bad[r.id]=1;
@@ -5954,9 +5966,22 @@ function helpPlan(B,noItems){var H=HELP[B.id];if(!H)return null;var L=lotOf(B),W
     else if(f.vs){it('toilet',f.c+0.3,D-0.55,2);it('sink',f.a+0.5,sp+0.42,0)}
     else if(RB.test(f.name)){if(f.w>=3.4){it('bepdai',f.b-1.15,sp+0.42,0);it('dining',f.c,D-1.2,0)}else it('bepdai',f.b-0.42,fy,1)}});
   M.n=n;return M}
+function aiPrompt(B){var w=String(B.lot[0]).replace('.',','),d=String(B.lot[1]).replace('.',',');
+  return 'Em là học sinh lớp 10, đang học Bài 15 "Bản vẽ xây dựng" (Công nghệ 10). Tổ em phải lập mặt bằng một ngôi nhà một tầng theo đề sau.\n'+
+  'Đề: '+B.ten+'. '+B.mo+'\n'+
+  'Khu đất hình chữ nhật '+w+' × '+d+' m (diện tích '+String(Math.round(B.lot[0]*B.lot[1]*10)/10).replace('.',',')+' m²). Tường dày 0,2 m.\n'+
+  'Các phòng bắt buộc: '+B.rooms.map(function(r){return r.t}).join(', ')+'.'+(B.maxA?' Tổng diện tích sử dụng không quá '+B.maxA+' m².':'')+'\n'+
+  'Hãy gợi ý cho tổ em, trình bày bằng bảng, ngắn gọn:\n'+
+  '1. Kích thước dài × rộng (m) và diện tích từng phòng.\n'+
+  '2. Tổng diện tích các phòng, so với diện tích khu đất.\n'+
+  '3. Phòng nào nên đặt cạnh phòng nào, cửa chính nên ở đâu, vì sao.\n'+
+  'Không vẽ hộ bản vẽ; tổ em sẽ tự vẽ và tự kiểm tra lại gợi ý của bạn.'}
 function helpNeedPin(){return !!ses.ph&&!gateOpen()&&!gvOpen()}
-function paintHelp(){var B=model.brief&&briefOf(model.brief.id),row=$('b-helprow');if(!row)return;row.hidden=!B;if(!B)return;$('b-helppin').hidden=!helpNeedPin();
+function paintHelp(){var B=model.brief&&briefOf(model.brief.id),row=$('b-helprow');if(!row)return;row.hidden=!B;if($('b-airow')){$('b-airow').hidden=!B;if(!B||$('b-aitext').dataset.b!==B.id){$('b-aitext').hidden=true;$('b-aicopy').hidden=true;$('b-aimsg').textContent=''}}if(!B)return;$('b-helppin').hidden=!helpNeedPin();
   $('b-helptip').textContent=helpNeedPin()?'Tổ chưa vẽ được? Mời giáo viên gõ mã rồi bấm nút: máy dựng sẵn một bản vẽ đúng đề để tổ sửa tiếp.':'Tổ chưa vẽ được? Bấm nút: máy dựng sẵn một bản vẽ đúng đề để tổ sửa tiếp.'}
+$('b-ai').onclick=function(){var B=model.brief&&briefOf(model.brief.id),t=$('b-aitext');if(!B)return;t.value=aiPrompt(B);t.dataset.b=B.id;t.hidden=false;$('b-aicopy').hidden=false;$('b-aimsg').textContent='Đã soạn câu lệnh theo đề "'+B.ten+'". Tổ có thể sửa lại cho rõ hơn trước khi hỏi.'};
+$('b-aicopy').onclick=function(){var t=$('b-aitext'),m=$('b-aimsg');function ok(){m.textContent='Đã sao chép. Dán vào công cụ AI, rồi ghi lại gợi ý và nhận xét của tổ vào Phiếu học tập số 2.'}function old(){t.focus();t.select();try{document.execCommand('copy');ok()}catch(e){m.textContent='Chưa sao chép được. Tổ bôi đen câu lệnh rồi nhấn Ctrl + C.'}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,old);else old()};
 $('b-help').onclick=function(){var B=model.brief&&briefOf(model.brief.id),msg=$('b-helpmsg');if(!B)return;
   if(helpNeedPin()){if(pinHash($('b-helppin').value)!==ses.ph){msg.textContent='Cần mã của giáo viên để dùng nút này.';$('b-helppin').value='';$('b-helppin').focus();return}$('b-helppin').value=''}
   var P=helpPlan(B,!!ses.lock);if(!P)return;push();model.walls=P.walls;model.ops=P.ops;model.labels=P.labels;model.items=P.items;model.n=P.n;model.help=1;sel={};redraw();props();save();setTool('select');
@@ -6081,6 +6106,7 @@ function pdfSvg(){var a=analyze(model),cs=runChecks(model,a).concat(briefChecks(
     s+='<text x="'+rx+'" y="'+ry+'" font-size="3.2" font-weight="bold" fill="#17324D" '+F+'>Kết quả tự kiểm tra: đạt '+ok+'/'+cs.length+' mục</text>';ry+=5;
     cs.filter(function(c){return c.ok!==true}).slice(0,4).forEach(function(c){s+='<text x="'+rx+'" y="'+ry+'" font-size="2.7" fill="#B3261E" '+F+'>Chưa đạt: '+esc(c.t.length>52?c.t.slice(0,50)+'…':c.t)+'</text>';ry+=4.2})}
   s+=ktSvg({ve:I.to,ngay:I.ngay,kt:I.kt,ngaykt:I.ngaykt,truong:I.truong,lop:I.lop?(/^lớp/i.test(I.lop)?I.lop:'Lớp '+I.lop):'',ten:I.ten,vl:I.vl,tile:'1:100',bai:I.bai},153,174,1,F);
+  s+='<text x="8" y="198.8" font-size="2.8" fill="#1A2233" '+F+'>'+esc(aiLine(I))+'</text>';
   s+='<text x="8" y="203" font-size="2.8" fill="#1A2233" '+F+'>Đề bài: '+esc(B?B.ten:'Tự chọn')+' · Kích thước ghi bằng milimét</text>';
   return s+'</svg>'}
 function pdfFromJpeg(jpg,w,h){var enc=new TextEncoder(),parts=[],off=[],len=0;function add(x){var u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length}
