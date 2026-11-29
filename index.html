@@ -96,6 +96,16 @@ td{padding:var(--s2) var(--s3);border-bottom:1px solid var(--border);vertical-al
 .tablewrap{overflow-x:auto}
 .kt{border-top:2px solid #1A2233;font-size:14px;font-family:var(--font)}
 .kt td{border:1px solid #1A2233;padding:var(--s1) var(--s2);color:#1A2233}
+.kt-sgk{table-layout:fixed;width:min(100%,700px);margin-left:auto;border:2px solid #1A2233;border-collapse:collapse}
+.kt-sgk td{height:34px;padding:2px 6px;vertical-align:middle;font-size:13px}
+.kt-sgk .kl{font-size:12px;color:#1A2233}
+.kt-sgk .kv{font-weight:600}
+.kt-sgk .kten{text-align:center;font-size:16px;font-weight:700}
+.kt-sgk .ktr{text-align:center}
+.kt-sgk input{width:100%;min-height:28px;border:0;border-bottom:1px dashed #7C93AB;background:transparent;font:inherit;font-weight:600;color:#1A2233;padding:0 2px;border-radius:0}
+.kt-sgk .kten input{text-align:center;font-size:16px;font-weight:700;text-transform:uppercase}
+.kt-sgk .ktr input{text-align:center}
+@media print{.kt-sgk input{border-bottom:0}}
 .kt input{width:100%;border:0;background:transparent;color:#1A2233;min-height:32px;font-weight:600}
 .kt .label{color:#5A6880}
 .q{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) 0;border-bottom:1px solid var(--border)}
@@ -792,12 +802,12 @@ body.film[data-view="trang-chu"] main{padding-top:0}
       <div class="sheet"><svg id="readelev" role="img" aria-label="Mặt đứng chính của nhà mẫu"></svg></div>
       <span class="label">b) Mặt bằng · tỉ lệ 1:100</span>
       <div class="sheet"><svg id="readplan" role="img" aria-label="Mặt bằng nhà mẫu, bấm vào chi tiết để xem giải thích"></svg>
-        <table class="kt"><tr>
-          <td style="width:44%"><span class="label">Tên bản vẽ</span><div><b>Nhà ở một tầng</b></div></td>
-          <td><span class="label">Người vẽ</span><div><b>Tổ mẫu</b></div></td>
-          <td><span class="label">Bản vẽ số</span><div><b>01</b></div></td>
-          <td style="width:14%"><span class="label">Tỉ lệ</span><div><b>1:100</b></div></td>
-        </tr></table></div>
+        <table class="kt kt-sgk" aria-label="Khung tên bản vẽ nhà mẫu"><colgroup><col style="width:14.3%"><col style="width:21.4%"><col style="width:14.3%"><col style="width:21.4%"><col style="width:14.3%"><col style="width:14.3%"></colgroup>
+          <tr><td class="kl">Người vẽ</td><td class="kv">Tổ mẫu</td><td class="kv">15/11/2026</td><td colspan="3" rowspan="2" class="kten kv">NHÀ Ở MỘT TẦNG</td></tr>
+          <tr><td class="kl">Kiểm tra</td><td class="kv"></td><td class="kv"></td></tr>
+          <tr><td colspan="3" rowspan="2" class="ktr kv">Trường THPT Hà Huy Tập<br>Lớp 10</td><td class="kl">Vật liệu</td><td class="kl">Tỉ lệ</td><td class="kl">Bài số</td></tr>
+          <tr><td class="kv"></td><td class="kv">1:100</td><td class="kv">15</td></tr>
+        </table></div>
       <span class="label">c) Mặt cắt A–A</span>
       <div class="sheet"><svg id="readsec" role="img" aria-label="Mặt cắt A–A của nhà mẫu, cắt qua bếp và phòng khách"></svg></div>
       <p class="small">Rê chuột lên một cửa ở mặt bằng, cửa đó ở mặt đứng và mặt cắt sẽ đổi màu. Mặt đứng và mặt bằng gióng thẳng hàng với nhau.</p>
@@ -1020,14 +1030,13 @@ body.film[data-view="trang-chu"] main{padding-top:0}
         <svg id="finalelev" role="img" aria-label="Mặt đứng chính dựng từ mặt bằng của tổ"></svg>
         <div id="perspwrap" hidden><div class="cap">Hình chiếu phối cảnh · chụp từ không gian 3D</div>
         <img id="finalpersp" alt="Hình chiếu phối cảnh ngôi nhà của tổ" style="display:block;width:100%;height:auto"></div>
-        <table class="kt">
-          <tr>
-            <td style="width:44%"><span class="label">Tên bản vẽ</span><input id="i-ten" aria-label="Tên bản vẽ" placeholder="Mặt bằng nhà bạn …"></td>
-            <td><span class="label">Tổ</span><input id="i-to" aria-label="Tổ" placeholder="Tổ 1"></td>
-            <td><span class="label">Lớp</span><input id="i-lop" aria-label="Lớp" placeholder="10A…"></td>
-            <td><span class="label">Ngày vẽ</span><input id="i-ngay" aria-label="Ngày vẽ" placeholder="…/…/2026"></td>
-            <td style="width:12%"><span class="label">Tỉ lệ</span><div style="font-weight:600;min-height:32px;display:flex;align-items:center">1:100</div></td>
-          </tr>
+        <table class="kt kt-sgk" aria-label="Khung tên bản vẽ theo mẫu sách giáo khoa"><colgroup><col style="width:14.3%"><col style="width:21.4%"><col style="width:14.3%"><col style="width:21.4%"><col style="width:14.3%"><col style="width:14.3%"></colgroup>
+          <tr><td class="kl">Người vẽ</td><td><input id="i-to" aria-label="Người vẽ" placeholder="Tổ 1"></td><td><input id="i-ngay" aria-label="Ngày vẽ" placeholder="…/…/2026"></td>
+            <td colspan="3" rowspan="2" class="kten"><input id="i-ten" aria-label="Tên gọi của bản vẽ" placeholder="MẶT BẰNG NHÀ …"></td></tr>
+          <tr><td class="kl">Kiểm tra</td><td><input id="i-kt" aria-label="Người kiểm tra" placeholder="Giáo viên"></td><td><input id="i-ngaykt" aria-label="Ngày kiểm tra" placeholder="…/…/2026"></td></tr>
+          <tr><td colspan="3" rowspan="2" class="ktr"><input id="i-truong" aria-label="Trường" placeholder="Trường THPT …"><input id="i-lop" aria-label="Lớp" placeholder="Lớp 10A…"></td>
+            <td class="kl">Vật liệu</td><td class="kl">Tỉ lệ</td><td class="kl">Bài số</td></tr>
+          <tr><td><input id="i-vl" aria-label="Vật liệu" placeholder=""></td><td class="kv">1:100</td><td><input id="i-bai" aria-label="Bài số" placeholder="15"></td></tr>
         </table>
       </div>
       <p class="small noprint">Phòng tô xanh nhạt là phòng đạt, tô đỏ nhạt và có chữ "cần sửa" là phòng còn thiếu cửa đi hoặc chưa đi tới được.</p>
@@ -4815,7 +4824,7 @@ function runChecks(m,a){
   var nw=R.filter(function(r){return needsWindow(r.name)&&!r.extWin});
   add(!R.length?false:nw.length?'warn':true,'Phòng ở có cửa sổ lấy sáng',!R.length?'Chưa có phòng nào.':nw.length?'Nên thêm cửa sổ trên tường bao cho: '+nw.map(nm).join(', ')+'.':'Các phòng ở đều có cửa sổ mở ra ngoài.');
   var I=m.info||{},full=['ten','to','lop','ngay'].every(function(k){return (I[k]||'').trim()});
-  add(full,'Khung tên điền đủ',full?'Đã có tên bản vẽ, tổ, lớp, ngày vẽ.':'Điền tên bản vẽ, tổ, lớp và ngày vẽ ở khung tên dưới bản vẽ.');
+  add(full,'Khung tên điền đủ',full?'Đã có tên gọi, người vẽ, lớp, ngày vẽ.':'Điền tên gọi của bản vẽ, người vẽ (tên tổ), lớp và ngày vẽ ở khung tên dưới bản vẽ.');
   return out;
 }
 
@@ -4874,17 +4883,21 @@ ITEMS.bontam={n:'Bồn tắm',w:1.7,h:0.75};ITEMS.tham.v=['Xám be','Đỏ đấ
 function itemShape(t){
   function R(x,y,w,h,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(rx?' rx="'+rx+'"':'')+'/>'}
   function Ln(a,b,c,d){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'"/>'}
-  if(t==='bed1')return R(-0.45,-1,0.9,2)+R(-0.3,-0.9,0.6,0.3,0.05)+Ln(-0.45,-0.5,0.45,-0.5)+'<path d="M0.45 -0.5 L0.1 -0.5 L0.45 -0.1"/>';
-  if(t==='bed2')return R(-0.8,-1,1.6,2)+R(-0.7,-0.9,0.6,0.3,0.05)+R(0.1,-0.9,0.6,0.3,0.05)+Ln(-0.8,-0.5,0.8,-0.5)+'<path d="M0.8 -0.5 L0.4 -0.5 L0.8 -0.05"/>';
-  if(t==='desk')return R(-0.6,-0.55,1.2,0.6)+R(-0.22,0.1,0.45,0.45,0.08);
-  if(t==='stove')return R(-0.3,-0.3,0.6,0.6)+[[-0.14,-0.14],[0.14,-0.14],[-0.14,0.14],[0.14,0.14]].map(function(c){return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="0.09"/>'}).join('');
-  if(t==='dining')return R(-0.7,-0.4,1.4,0.8)+[-0.45,0,0.45].map(function(x){return R(r3(x-0.17),-0.78,0.35,0.33,0.08)+R(r3(x-0.17),0.45,0.35,0.33,0.08)}).join('');
-  if(t==='sofa')return R(-0.9,-0.75,1.8,0.7,0.06)+Ln(-0.9,-0.55,0.9,-0.55)+Ln(-0.7,-0.55,-0.7,-0.05)+Ln(0.7,-0.55,0.7,-0.05)+R(-0.45,0.2,0.9,0.5);
-  if(t==='toilet')return R(-0.23,-0.35,0.46,0.2)+'<ellipse cx="0" cy="0.08" rx="0.18" ry="0.25"/>';
-  if(t==='sink')return R(-0.25,-0.225,0.5,0.45)+R(-0.18,-0.13,0.36,0.28,0.08)+'<circle cx="0" cy="-0.17" r="0.03"/>';
+  /* Kí hiệu theo Bảng 15.2 SGK Công nghệ 10 KNTT (TCVN 4609:1988). Đầu giường quay về phía trên (y âm). */
+  function P(d){return '<path d="'+d+'" fill="none"/>'}
+  function Cx(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'+Ln(r3(x-r*1.35),y,r3(x+r*1.35),y)+Ln(x,r3(y-r*1.35),x,r3(y+r*1.35))}
+  if(t==='bed1')return R(-0.45,-1,0.9,2)+Ln(-0.45,-0.84,0.45,-0.84)+Ln(-0.45,1,0.45,-0.84)+P('M0.45 0.7 q-0.13 0.01 -0.12 0.13 q-0.14 -0.01 -0.13 0.17');
+  if(t==='bed2')return R(-0.8,-1,1.6,2)+Ln(-0.8,-0.84,0.8,-0.84)+Ln(0,1,-0.8,-0.84)+Ln(0,1,0.8,-0.84)+P('M-0.8 0.72 l0.2 0.05 l0.07 0.23 M-0.8 0.72 q0.1 0.12 0.27 0.28')+P('M0.8 0.72 l-0.2 0.05 l-0.07 0.23 M0.8 0.72 q-0.1 0.12 -0.27 0.28');
+  if(t==='desk')return R(-0.6,-0.55,1.2,0.6)+R(-0.22,0.1,0.45,0.4,0.1)+Ln(-0.22,0.2,-0.22,0.42)+Ln(0.23,0.2,0.23,0.42)+P('M-0.17 0.5 q0.17 0.08 0.35 0')+Ln(-0.15,0.44,0.16,0.44);
+  if(t==='stove')return R(-0.3,-0.3,0.6,0.6)+[[-0.14,-0.14],[0.14,-0.14],[-0.14,0.14],[0.14,0.14]].map(function(c){return Cx(c[0],c[1],0.08)}).join('');
+  if(t==='dining')return R(-0.7,-0.4,1.4,0.8)+[-0.45,0,0.45].map(function(x){return R(r3(x-0.17),-0.76,0.35,0.3,0.08)+P('M'+r3(x-0.2)+' -0.7 q0.2 -0.16 0.41 0')+R(r3(x-0.17),0.46,0.35,0.3,0.08)+P('M'+r3(x-0.2)+' 0.7 q0.2 0.16 0.41 0')}).join('');
+  if(t==='sofa')return R(-0.9,-0.75,1.8,0.52)+Ln(-0.9,-0.63,0.9,-0.63)+[-0.45,0,0.45].map(function(x){return Ln(x,-0.63,x,-0.23)}).join('')+R(-0.34,0.02,0.68,0.34)+P('M-0.28 0.1 q0.14 0.06 0.28 0 t0.28 0 M-0.28 0.19 q0.14 -0.06 0.28 0 t0.28 0 M-0.28 0.28 q0.14 0.06 0.28 0 t0.28 0')+
+    [-0.69,0.69].map(function(x){return R(r3(x-0.21),0.28,0.42,0.42)+R(r3(x-0.15),0.34,0.3,0.3)}).join('');
+  if(t==='toilet')return R(-0.2,-0.35,0.4,0.19,0.05)+P('M-0.16 -0.14 q-0.06 0.3 0.04 0.42 q0.12 0.12 0.24 0 q0.1 -0.12 0.04 -0.42 z')+'<ellipse cx="0" cy="0.08" rx="0.1" ry="0.15"/>'+'<circle cx="0" cy="-0.08" r="0.025"/>';
+  if(t==='sink')return R(-0.25,-0.225,0.5,0.45,0.04)+R(-0.12,-0.17,0.32,0.34,0.03)+'<circle cx="-0.185" cy="-0.07" r="0.02"/><circle cx="-0.185" cy="0.07" r="0.02"/>'+Ln(-0.185,0,-0.06,0)+'<circle cx="-0.03" cy="0" r="0.025"/>';
   function Ci(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'}
   if(t==='tu')return R(-0.8,-0.3,1.6,0.6)+Ln(0,-0.3,0,0.3)+Ln(-0.8,-0.3,0,0.3)+Ln(0.8,-0.3,0,0.3);
-  if(t==='tab')return R(-0.225,-0.225,0.45,0.45)+Ci(0,-0.05,0.1);
+  if(t==='tab')return R(-0.225,-0.225,0.45,0.45)+Cx(0,0,0.11)+Ci(0,0,0.055);
   if(t==='ghe')return R(-0.4,-0.4,0.8,0.8,0.08)+Ln(-0.4,-0.22,0.4,-0.22)+Ln(-0.26,-0.22,-0.26,0.4)+Ln(0.26,-0.22,0.26,0.4);
   if(t==='tivi')return R(-0.8,-0.225,1.6,0.45)+R(-0.62,-0.07,1.24,0.06);
   if(t==='ke')return R(-0.6,-0.175,1.2,0.35)+Ln(-0.2,-0.175,-0.2,0.175)+Ln(0.2,-0.175,0.2,0.175);
@@ -5158,9 +5171,9 @@ function techSheet(it,big){var d=techData(it),T=d.T;if(!T)return '';var F=T.fron
   if(cz.pts.length>2)for(i=0;i<cz.pts.length-1;i++)s+=dH(sz2(cz.pts[i]),sz2(cz.pts[i+1]),yc,fy(T.max[1]),cz.mm[i+1]-cz.mm[i]);
   s+=dH(sz2(T.min[2]),sz2(T.max[2]),cz.pts.length>2?yt:yc,cz.pts.length>2?yc-6:fy(T.max[1]),cz.total);
   s+=cap(X0+F.w/2,Y0+F.h+18,'Hình chiếu đứng')+cap(X0+F.w/2,ty+Tp.h+18,'Hình chiếu bằng')+cap(sx+S.w/2,Y0+F.h+18,'Hình chiếu cạnh');
-  var ky=H-58,kx=[6,W*0.40,W*0.64,W*0.76,W-6],cells=[['Tên vật thể',d.D.n],['Người đọc bản vẽ',((model.info||{}).to||'')+((model.info||{}).lop?' · '+model.info.lop:'')],['Tỉ lệ','1:'+den],['Đơn vị · phép chiếu','mm · góc thứ nhất']];
-  s+='<line x1="6" y1="'+ky+'" x2="'+(W-6)+'" y2="'+ky+'" stroke="'+ink+'" stroke-width="1.6"/>';
-  cells.forEach(function(c,i){if(i)s+='<line x1="'+kx[i]+'" y1="'+ky+'" x2="'+kx[i]+'" y2="'+(H-6)+'" stroke="'+ink+'" stroke-width="0.8"/>';s+='<text x="'+(kx[i]+10)+'" y="'+(ky+18)+'" font-size="11" fill="#51657A">'+c[0]+'</text><text x="'+(kx[i]+10)+'" y="'+(ky+40)+'" font-size="'+(i?14:17)+'" font-weight="bold" fill="'+ink+'">'+esc(c[1])+'</text>'});
+  var I2=model.info||{},ku=Math.min(W*0.5,460)/140;
+  s+=ktSvg({ve:I2.to,ngay:I2.ngay,kt:I2.kt,ngaykt:I2.ngaykt,truong:I2.truong,lop:I2.lop?(/^lớp/i.test(I2.lop)?I2.lop:'Lớp '+I2.lop):'',ten:d.D.n,vl:'',tile:'1:'+den,bai:I2.bai},W-6-140*ku,H-6-32*ku,ku);
+  s+='<text x="12" y="'+(H-12)+'" font-size="11" fill="#51657A">Kích thước ghi bằng milimét · phép chiếu góc thứ nhất</text>';
   return s+'</svg>'}
 function pinHash(t){var h=2166136261,x='xv|'+String(t).trim();for(var i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
 var UK='xuong-ve-mo-dap-an';
@@ -5288,7 +5301,8 @@ function props(){var el=$('props');
   $('p-del').onclick=del;}
 
 /* ---- bước 4: kiểm tra ---- */
-['ten','to','lop','ngay'].forEach(function(k){var i=$('i-'+k);i.value=model.info[k]||'';i.oninput=function(){model.info[k]=this.value;save();renderCheck(true)}});
+var KTF=['ten','to','lop','ngay','kt','ngaykt','truong','vl','bai'];
+KTF.forEach(function(k){var i=$('i-'+k);i.value=model.info[k]||'';i.oninput=function(){model.info[k]=this.value;save();renderCheck(true)}});
 function renderCheck(keepSheet){var a=analyze(model),cs=runChecks(model,a).concat(briefChecks(model,a));
   if(!keepSheet){var bad={},texts=a.rooms.map(function(r){var b=!r.doors||!r.reach;if(b)bad[r.id]=1;
       return {x:r.lx!=null?r.lx:r.cx,y:r.ly!=null?r.ly:r.cy,a:r.name||'(chưa có tên)',b:vn(r.area)+' m²'+(b?' · cần sửa':''),bad:b}});
@@ -5317,7 +5331,7 @@ $('copy').onclick=function(){var txt=JSON.stringify(model);$('paste').value=txt;
   var done=function(ok){$('copymsg').textContent=ok?'Đã sao chép mã bài làm.':'Mã đã hiện ở ô bên dưới. Chọn hết rồi nhấn Ctrl + C để sao chép.'};
   try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}};
 $('loadpaste').onclick=function(){try{var m=JSON.parse($('paste').value);if(!valid(m))throw 0;push();model=m;model.info=model.info||{};model.n=model.n||1000;model.items=model.items||[];sel={};
-    ['ten','to','lop','ngay'].forEach(function(k){$('i-'+k).value=model.info[k]||''});redraw();props();save();renderCheck();fillH();$('copymsg').textContent='Đã mở bài làm từ mã.'}
+    KTF.forEach(function(k){$('i-'+k).value=model.info[k]||''});redraw();props();save();renderCheck();fillH();$('copymsg').textContent='Đã mở bài làm từ mã.'}
   catch(e){$('copymsg').textContent='Mã không hợp lệ. Hãy dán lại đúng toàn bộ mã bài làm.'}};
 $('print').onclick=function(){try{window.print()}catch(e){}};
 
@@ -6043,6 +6057,15 @@ function saveFile(name,data,msgEl){function tell(t){if(msgEl)msgEl.textContent=t
   window.claude.use('downloads').then(function(d){if(!d){tell('Khung xem này không cho tải tệp. Mở trang trên web hoặc mở tệp trực tiếp để tải.');return}
     return d.save({filename:name,data:data}).then(function(){tell('Đã lưu tệp '+name+'.')},function(e){tell(e&&e.code==='declined'?'Em đã bỏ qua việc lưu tệp.':e&&e.code==='rate_limited'?'Đang có một hộp thoại lưu tệp khác. Đóng nó rồi bấm lại.':'Chưa lưu được tệp ở khung xem này.')})},function(){tell('Chưa lưu được tệp ở khung xem này.')})}
 /* ---- xuất bản vẽ PDF khổ A4 ngang, đúng tỉ lệ 1:100 ---- */
+function ktSvg(o,x,y,u,F){F=F||'';var k='#1A2233',s='<g transform="translate('+x+','+y+') scale('+u+')" '+F+'>';
+  function L(x1,y1,x2,y2,w){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+k+'" stroke-width="'+(w||0.25)+'"/>'}
+  function T(t,cx,cy,sz,b,w){t=String(t||'');var mx=Math.max(3,Math.floor(w/(sz*0.56)));if(t.length>mx)t=t.slice(0,mx-1)+'…';return '<text x="'+cx+'" y="'+(cy+sz*0.36)+'" font-size="'+sz+'" text-anchor="middle" fill="'+k+'"'+(b?' font-weight="bold"':'')+'>'+esc(t)+'</text>'}
+  s+='<rect x="0" y="0" width="140" height="32" fill="#FFFFFF" stroke="'+k+'" stroke-width="0.6"/>';
+  s+=L(70,0,70,32,0.6)+L(0,16,140,16,0.6)+L(0,8,70,8)+L(20,0,20,16)+L(50,0,50,16)+L(70,24,140,24)+L(100,16,100,32)+L(120,16,120,32);
+  s+=T('Người vẽ',10,4,2.6,0,20)+T(o.ve,35,4,2.8,1,30)+T(o.ngay,60,4,2.5,0,20)+T('Kiểm tra',10,12,2.6,0,20)+T(o.kt,35,12,2.8,1,30)+T(o.ngaykt,60,12,2.5,0,20);
+  var tn=String(o.ten||'').toUpperCase();s+=T(tn,105,8,Math.max(2.3,Math.min(4.2,66/(Math.max(1,tn.length)*0.62))),1,68)+T(o.truong,35,21,2.9,1,68)+T(o.lop,35,27,2.9,0,68);
+  s+=T('Vật liệu',85,20,2.6,0,30)+T('Tỉ lệ',110,20,2.6,0,20)+T('Bài số',130,20,2.6,0,20)+T(o.vl,85,28,2.8,1,30)+T(o.tile,110,28,2.8,1,20)+T(o.bai,130,28,2.8,1,20);
+  return s+'</g>'}
 function pdfSvg(){var a=analyze(model),cs=runChecks(model,a).concat(briefChecks(model,a)),ok=cs.filter(function(c){return c.ok===true}).length,I=model.info||{},B=model.brief&&briefOf(model.brief.id);
   var pv=fitBox(model).split(' ').map(Number),ev=elevBox(model).split(' ').map(Number),pw=pv[2]*10,ph=pv[3]*10,es=(ph+ev[3]*10>172)?0.5:1,ew=ev[2]*10*es,eh=ev[3]*10*es,x0=8,y=12,F='font-family="Arial, Helvetica, sans-serif"';
   var texts=a.rooms.map(function(r){return {x:r.lx!=null?r.lx:r.cx,y:r.ly!=null?r.ly:r.cy,a:r.name||'(chưa có tên)',b:vn(r.area)+' m²'}});
@@ -6056,11 +6079,9 @@ function pdfSvg(){var a=analyze(model),cs=runChecks(model,a).concat(briefChecks(
     a.rooms.slice(0,10).forEach(function(r){s+='<text x="'+rx+'" y="'+ry+'" font-size="2.9" fill="#1A2233" '+F+'>'+esc(r.name||'(chưa có tên)')+'</text><text x="'+(rx+rw)+'" y="'+ry+'" font-size="2.9" text-anchor="end" fill="#1A2233" '+F+'>'+vn(r.area)+' m²</text>';ry+=4.4});
     s+='<line x1="'+rx+'" y1="'+(ry-2.6)+'" x2="'+(rx+rw)+'" y2="'+(ry-2.6)+'" stroke="#1A2233" stroke-width="0.2"/><text x="'+rx+'" y="'+(ry+1.2)+'" font-size="2.9" font-weight="bold" fill="#1A2233" '+F+'>Tổng diện tích sử dụng</text><text x="'+(rx+rw)+'" y="'+(ry+1.2)+'" font-size="2.9" font-weight="bold" text-anchor="end" fill="#1A2233" '+F+'>'+vn(a.total)+' m²</text>';ry+=9;
     s+='<text x="'+rx+'" y="'+ry+'" font-size="3.2" font-weight="bold" fill="#17324D" '+F+'>Kết quả tự kiểm tra: đạt '+ok+'/'+cs.length+' mục</text>';ry+=5;
-    cs.filter(function(c){return c.ok!==true}).slice(0,6).forEach(function(c){s+='<text x="'+rx+'" y="'+ry+'" font-size="2.7" fill="#B3261E" '+F+'>Chưa đạt: '+esc(c.t.length>52?c.t.slice(0,50)+'…':c.t)+'</text>';ry+=4.2})}
-  var ty=190,cols=[['Tên bản vẽ',I.ten,96],['Tổ',I.to,34],['Lớp',I.lop,28],['Ngày vẽ',I.ngay,34],['Tỉ lệ','1:100',22],['Đề bài',B?B.ten:'Tự chọn',75]],cx=4;
-  s+='<line x1="4" y1="'+ty+'" x2="293" y2="'+ty+'" stroke="#1A2233" stroke-width="0.5"/>';
-  cols.forEach(function(c,i){if(i)s+='<line x1="'+cx+'" y1="'+ty+'" x2="'+cx+'" y2="206" stroke="#1A2233" stroke-width="0.3"/>';
-    s+='<text x="'+(cx+2)+'" y="'+(ty+4.6)+'" font-size="2.6" fill="#5A6880" '+F+'>'+c[0]+'</text><text x="'+(cx+2)+'" y="'+(ty+11.8)+'" font-size="4" font-weight="bold" fill="#1A2233" '+F+'>'+esc(String(c[1]||'').slice(0,Math.floor(c[2]/2.4)))+'</text>';cx+=c[2]});
+    cs.filter(function(c){return c.ok!==true}).slice(0,4).forEach(function(c){s+='<text x="'+rx+'" y="'+ry+'" font-size="2.7" fill="#B3261E" '+F+'>Chưa đạt: '+esc(c.t.length>52?c.t.slice(0,50)+'…':c.t)+'</text>';ry+=4.2})}
+  s+=ktSvg({ve:I.to,ngay:I.ngay,kt:I.kt,ngaykt:I.ngaykt,truong:I.truong,lop:I.lop?(/^lớp/i.test(I.lop)?I.lop:'Lớp '+I.lop):'',ten:I.ten,vl:I.vl,tile:'1:100',bai:I.bai},153,174,1,F);
+  s+='<text x="8" y="203" font-size="2.8" fill="#1A2233" '+F+'>Đề bài: '+esc(B?B.ten:'Tự chọn')+' · Kích thước ghi bằng milimét</text>';
   return s+'</svg>'}
 function pdfFromJpeg(jpg,w,h){var enc=new TextEncoder(),parts=[],off=[],len=0;function add(x){var u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length}
   function obj(n,body){off[n]=len;add(n+' 0 obj\n'+body+'\nendobj\n')}
