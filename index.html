@@ -568,6 +568,18 @@ body.film[data-view="trang-chu"] main{padding-top:0}
   #v-dung-mat-bang .panes[data-mode="split"] .cutbox label{display:none}
   #v-dung-mat-bang .pcap{font-size:12px}
 }
+.hd-tabs{align-self:flex-start}.hd-tabs button.on{background:var(--navy);color:#fff}
+.hd-panel{display:flex;flex-direction:column;gap:var(--s4)}.hd-panel[hidden]{display:none}.hd-intro{max-width:78ch}
+.hd-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:var(--s4);counter-reset:hd}
+.hd-steps>li{counter-increment:hd;display:flex;flex-direction:column;gap:var(--s3)}
+.hd-steps h3{margin:0 0 6px}.hd-steps h3::before{content:counter(hd);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;margin-right:8px}
+.hd-steps p{margin:0}.hd-steps img{width:100%;height:auto;border:1px solid var(--border);border-radius:var(--r);margin-top:auto}
+.hd-extra{margin:0;display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:8px 16px}.hd-extra dt{font-weight:600}.hd-extra dd{margin:0}
+@media (max-width:700px){.hd-extra{grid-template-columns:1fr}}
+.film-vid{position:absolute;right:calc(clamp(16px,5vw,72px) + 232px);bottom:clamp(40px,9vh,96px);background:#fff !important;color:#17324D !important;border-color:#fff !important;box-shadow:0 8px 24px rgba(23,50,77,.35)}
+@media (max-width:820px){.film-vid{left:16px;right:auto;top:16px;bottom:auto}}
+.vid-modal{position:fixed;inset:0;z-index:9000;background:rgba(16,33,52,.82);display:grid;place-items:center;padding:16px}.vid-modal[hidden]{display:none}
+.vid-box{background:#fff;border-radius:var(--r-card);padding:12px;width:min(1100px,100%);display:flex;flex-direction:column;gap:8px}.vid-box video{width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--r)}.vid-box #vid-close{align-self:flex-end}
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
@@ -591,6 +603,7 @@ body.film[data-view="trang-chu"] main{padding-top:0}
     <select id="to-pick" aria-label="Tổ của em"><option value="">Chọn tổ</option><option value="1">Tổ 1</option><option value="2">Tổ 2</option><option value="3">Tổ 3</option><option value="4">Tổ 4</option></select>
     <span class="who" id="ses-who">Chưa nhận đề bài</span></div>
   <span class="livedot" id="live-dot" hidden></span>
+  <a class="gvlink" href="#huong-dan" data-v="huong-dan">Hướng dẫn</a>
   <a class="gvlink" href="#giao-vien" data-v="giao-vien">Trang giáo viên</a>
   <div class="timer" id="timer" role="group" aria-label="Đồng hồ tính giờ">
     <span class="label" id="t-state">Đồng hồ</span>
@@ -602,6 +615,7 @@ body.film[data-view="trang-chu"] main{padding-top:0}
   <button class="btn ghost" id="present" aria-pressed="false">Trình chiếu</button>
 </div>
 
+<div id="vid-modal" class="vid-modal" hidden role="dialog" aria-modal="true" aria-label="Video giới thiệu ArchiLab"><div class="vid-box"><button class="btn ghost" id="vid-close" type="button">Đóng</button><video id="vid-v" controls preload="none" playsinline poster="assets/gioi-thieu-cover.jpg" src="assets/gioi-thieu.mp4"></video><p class="small" id="vid-msg"></p></div></div>
 <main id="noi-dung">
 <!-- ===== TRANG MỞ ĐẦU ===== -->
 <section class="view" id="v-trang-chu">
@@ -617,6 +631,7 @@ body.film[data-view="trang-chu"] main{padding-top:0}
       </div>
       <div class="film-bar" aria-hidden="true"><i id="film-prog"></i></div>
       <a class="btn big film-cta" href="#home-groups">Chọn tổ và bắt đầu</a>
+      <button class="btn big film-vid" id="vid-open2" type="button">Xem video giới thiệu</button>
       <button class="film-skip" id="film-pause" aria-pressed="false">Tạm dừng phim</button>
     </div>
   </div>
@@ -625,8 +640,8 @@ body.film[data-view="trang-chu"] main{padding-top:0}
       <p class="hero-kicker">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</p>
       <h2>Từ nét vẽ đến không gian sống</h2>
       <p class="hero-lead">Vẽ ngôi nhà của em thành bản vẽ, rồi bước vào bên trong. Tổ em đọc một mặt bằng mẫu, tự dựng mặt bằng trên lưới 1 mét và thấy ngay ngôi nhà đó hiện lên trong không gian 3D. Vẽ sai quy ước, máy chỉ ra chỗ cần sửa.</p>
-      <div class="row hero-cta"><a class="btn big" href="#nhiem-vu" data-v="nhiem-vu">Bắt đầu bài học</a><a class="btn ghost big" href="#dung-mat-bang" data-v="dung-mat-bang">Vào thẳng bước dựng mặt bằng</a></div>
-      <p class="small"><a href="#giao-vien" data-v="giao-vien">Dành cho giáo viên: thiết lập buổi học, bốc đề, theo dõi các tổ</a></p>
+      <div class="row hero-cta"><a class="btn big" href="#nhiem-vu" data-v="nhiem-vu">Bắt đầu bài học</a><a class="btn ghost big" href="#dung-mat-bang" data-v="dung-mat-bang">Vào thẳng bước dựng mặt bằng</a><button class="btn ghost big" id="vid-open" type="button">Xem video giới thiệu</button></div>
+      <p class="small"><a href="#huong-dan" data-v="huong-dan">Hướng dẫn sử dụng cho học sinh và giáo viên</a> · <a href="#giao-vien" data-v="giao-vien">Dành cho giáo viên: thiết lập buổi học, bốc đề, theo dõi các tổ</a></p>
     </div>
     <figure class="hero-plan"><div class="sheet"><svg id="home-plan" role="img" aria-label="Mặt bằng nhà mẫu một tầng có ghi kích thước"></svg></div><figcaption>Mặt bằng nhà mẫu, tỉ lệ 1:100. Ở bước 2 em sẽ tập đọc bản vẽ này.</figcaption></figure>
   </div>
@@ -969,6 +984,14 @@ body.film[data-view="trang-chu"] main{padding-top:0}
       <a class="btn" href="#kiem-tra" data-v="kiem-tra" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Kiểm tra bản vẽ</a>
     </div>
   </div>
+</section>
+
+<!-- ===== HƯỚNG DẪN ===== -->
+<section class="view" id="v-huong-dan">
+  <div class="viewbar"><h2>Hướng dẫn sử dụng</h2><a class="btn ghost" href="#trang-chu" data-v="trang-chu">Về trang mở đầu</a></div>
+  <div class="seg hd-tabs" role="tablist" aria-label="Chọn đối tượng"><button role="tab" id="hd-t-hs" aria-controls="hd-hs" aria-selected="true" class="on">Dành cho học sinh</button><button role="tab" id="hd-t-gv" aria-controls="hd-gv" aria-selected="false">Dành cho giáo viên</button></div>
+  <div id="hd-hs" role="tabpanel" aria-labelledby="hd-t-hs" class="hd-panel"><p class="hd-intro">ArchiLab là trang web để tổ em đọc bản vẽ nhà mẫu, tự lập mặt bằng một ngôi nhà một tầng, xem ngôi nhà đó trong không gian 3D và tự kiểm tra bản vẽ. Web chạy trên trình duyệt Chrome hoặc Edge của máy tính, không cần cài đặt và không cần tài khoản. Chỉ ghi tên tổ và lớp, không nhập họ tên đầy đủ, số điện thoại hay thông tin cá nhân khác.</p><ol class="hd-steps"><li class="card"><div class="hd-txt"><h3>Vào không gian của tổ</h3><p>Mở liên kết buổi học thầy cô gửi. Ở trang mở đầu, kéo xuống mục &quot;Không gian của từng tổ&quot; và bấm vào thẻ của tổ mình để nhận đề.</p></div><img loading="lazy" src="assets/hd-chon-to.webp" alt="Màn hình minh hoạ: Vào không gian của tổ" width="800"></li><li class="card"><div class="hd-txt"><h3>Đọc bản vẽ nhà mẫu</h3><p>Vào bước 2 &quot;Đọc bản vẽ&quot;. Bấm &quot;Nguyên ngôi nhà&quot;, &quot;Cắt ngang → mặt bằng&quot;, &quot;Cắt đứng A–A → mặt cắt&quot; để thấy mỗi hình biểu diễn sinh ra từ đâu, rồi trả lời 10 câu hỏi.</p></div><img loading="lazy" src="assets/hd-doc.webp" alt="Màn hình minh hoạ: Đọc bản vẽ nhà mẫu" width="800"></li><li class="card"><div class="hd-txt"><h3>Vẽ tường, đặt cửa, ghi tên phòng</h3><p>Vào bước 3 &quot;Dựng mặt bằng&quot;. Chọn &quot;Vẽ tường&quot;, nhấn giữ chuột trên lưới rồi kéo. Chọn &quot;Cửa đi&quot; hoặc &quot;Cửa sổ&quot; rồi bấm lên một bức tường. Chọn &quot;Tên phòng&quot; rồi bấm vào trong phòng.</p></div><img loading="lazy" src="assets/hd-ve.webp" alt="Màn hình minh hoạ: Vẽ tường, đặt cửa, ghi tên phòng" width="800"></li><li class="card"><div class="hd-txt"><h3>Sửa chi tiết và làm lại</h3><p>Chọn &quot;Chọn, di chuyển&quot; rồi bấm vào tường, cửa hoặc tên phòng; số đo hiện ở ô &quot;Thuộc tính&quot; bên phải để sửa. Nhấn Ctrl + Z để hoàn tác, phím Delete để xoá chi tiết đang chọn.</p></div></li><li class="card"><div class="hd-txt"><h3>Đặt đồ đạc</h3><p>Chọn &quot;Đồ đạc&quot;, chọn nhóm phòng (phòng khách, phòng ngủ, bếp...), chọn một món rồi bấm vào vị trí trên bản vẽ.</p></div></li><li class="card"><div class="hd-txt"><h3>Xem không gian 3D và đi vào nhà</h3><p>Bấm &quot;Xem đôi&quot; để thấy bản vẽ và mô hình 3D cùng lúc. Kéo chuột để xoay, lăn chuột để phóng to. Bấm &quot;Đi vào nhà&quot; rồi dùng phím mũi tên hoặc W A S D để đi, kéo chuột để nhìn quanh.</p></div><img loading="lazy" src="assets/hd-3d.webp" alt="Màn hình minh hoạ: Xem không gian 3D và đi vào nhà" width="800"></li><li class="card"><div class="hd-txt"><h3>Kiểm tra bản vẽ</h3><p>Bấm &quot;Kiểm tra bản vẽ&quot; để sang bước 4. Mục nào ghi &quot;Chưa đạt&quot; đều có lời chỉ cách sửa; bấm &quot;Quay lại sửa bản vẽ&quot;, sửa xong kiểm tra lại.</p></div><img loading="lazy" src="assets/hd-kiem-tra.webp" alt="Màn hình minh hoạ: Kiểm tra bản vẽ" width="800"></li><li class="card"><div class="hd-txt"><h3>Điền khung tên, khai báo AI và nộp bài</h3><p>Điền khung tên dưới bản vẽ (tên bản vẽ, tên tổ, lớp, ngày vẽ). Chọn mục &quot;Khai báo sử dụng AI&quot; đúng với việc tổ đã làm. Bấm &quot;Tải bản vẽ PDF&quot;, rồi &quot;Nộp bài cho giáo viên&quot;.</p></div><img loading="lazy" src="assets/hd-khung-ten.webp" alt="Màn hình minh hoạ: Điền khung tên, khai báo AI và nộp bài" width="800"></li></ol><div class="card"><h3>Khi tổ gặp khó</h3><dl class="hd-extra"><dt>Tổ chưa vẽ được</dt><dd>Ở trang nhiệm vụ có nút &quot;Dựng giúp bản vẽ theo đề&quot;: máy dựng sẵn một bố cục theo đề, tổ sửa tiếp. Nếu thầy cô đã đặt mã, cần thầy cô nhập mã.</dd><dt>Muốn tham khảo AI</dt><dd>Ở trang nhiệm vụ, bấm &quot;Tạo câu lệnh hỏi AI&quot; rồi &quot;Sao chép câu lệnh&quot;. AI chỉ gợi ý danh sách phòng; tổ tự kiểm tra tổng diện tích có vừa khu đất không và ghi vào Phiếu học tập số 2.</dd><dt>Mô hình 3D không hiện</dt><dd>Tải lại trang (phím F5). Nếu vẫn không hiện, đổi sang trình duyệt Chrome hoặc Edge bản mới.</dd><dt>Lỡ xoá nhầm</dt><dd>Nhấn Ctrl + Z nhiều lần để lùi lại từng bước.</dd><dt>Màn hình nhỏ, khó thao tác</dt><dd>Bấm &quot;Thu gọn công cụ&quot; hoặc &quot;Ẩn bảng phải&quot; để bản vẽ rộng hơn.</dd></dl></div><p class="row"><a class="btn" href="assets/Huong-dan-hoc-sinh.pdf" download>Tải hướng dẫn chi tiết (PDF)</a><a class="btn ghost" href="assets/Huong-dan-hoc-sinh.pdf" target="_blank" rel="noopener">Mở trong thẻ mới</a></p></div>
+  <div id="hd-gv" role="tabpanel" aria-labelledby="hd-t-gv" class="hd-panel" hidden><p class="hd-intro">Tài liệu này hướng dẫn thầy cô thiết lập một buổi học với ArchiLab cho Bài 15 &quot;Bản vẽ xây dựng&quot; (Công nghệ 10), theo dõi các tổ trong giờ và thu bài. Web chạy trên trình duyệt, không cần cài đặt; có bản chạy không cần mạng để dự phòng.</p><ol class="hd-steps"><li class="card"><div class="hd-txt"><h3>Mở trang giáo viên</h3><p>Bấm &quot;Trang giáo viên&quot; ở thanh phía trên, hoặc dòng &quot;Dành cho giáo viên&quot; ở trang mở đầu. Học sinh không cần mở trang này.</p></div><img loading="lazy" src="assets/hd-gv.webp" alt="Màn hình minh hoạ: Mở trang giáo viên" width="800"></li><li class="card"><div class="hd-txt"><h3>Thiết lập buổi học</h3><p>Nhập &quot;Mã đề&quot; (một số bất kì), &quot;Số phút làm bài&quot; và &quot;Mã của giáo viên&quot;. Ở tiết 1, đánh dấu ô khoá đồ đạc, vật liệu và màu sắc. Bấm &quot;Lưu thiết lập&quot;.</p></div></li><li class="card"><div class="hd-txt"><h3>Bốc đề và gửi liên kết cho các tổ</h3><p>Bấm &quot;Bốc đề ngẫu nhiên&quot;: máy chọn 4 trong 8 đề cho 4 tổ và hiện đề của từng tổ ngay bên dưới. Bấm &quot;Sao chép liên kết buổi học&quot; rồi gửi cho các tổ.</p></div></li><li class="card"><div class="hd-txt"><h3>Bật theo dõi trực tiếp (tuỳ chọn)</h3><p>Muốn xem bản vẽ của các tổ ngay trên máy mình và thu bài tự động, dán địa chỉ Firebase Realtime Database vào ô tương ứng rồi bấm &quot;Lưu địa chỉ&quot;. Không dùng thì để trống.</p></div></li><li class="card"><div class="hd-txt"><h3>Điều khiển trong giờ học</h3><p>Trên thanh phía trên: chọn số phút và bấm &quot;Bắt đầu&quot; để chạy đồng hồ đếm ngược; bấm &quot;Trình chiếu&quot; khi chiếu lên màn hình lớn.</p></div></li><li class="card"><div class="hd-txt"><h3>Thu bài và tổng hợp</h3><p>Có theo dõi trực tiếp: bấm &quot;Đưa bài 4 tổ vào bảng tổng hợp&quot;. Không có: mỗi tổ bấm &quot;Sao chép mã bài làm&quot; ở bước 4 và gửi cho thầy cô; dán các mã vào ô, mỗi mã một dòng, rồi bấm &quot;Tổng hợp&quot;.</p></div></li><li class="card"><div class="hd-txt"><h3>Sau giờ học</h3><p>Bấm &quot;Xoá dữ liệu buổi này&quot; nếu đã dùng theo dõi trực tiếp. Bài làm vẫn còn trên máy của từng tổ cho đến khi tổ bấm &quot;Xoá hết&quot;.</p></div></li><li class="card"><div class="hd-txt"><h3>Dùng bản chạy không cần mạng</h3><p>Chép thư mục &quot;Web ArchiLab (chay khong can mang)&quot; vào từng máy, nhấp đúp tệp index.html. Giữ nguyên thư mục assets nằm cạnh tệp này.</p></div></li></ol><div class="card"><h3>Xử lí sự cố thường gặp</h3><dl class="hd-extra"><dt>Tổ mở web nhưng chưa có đề</dt><dd>Tổ chưa chọn tổ hoặc chưa có mã đề. Mở lại liên kết buổi học, hoặc vào trang nhiệm vụ, chọn tổ, nhập mã đề.</dd><dt>Học sinh không đặt được đồ đạc</dt><dd>Buổi học đang bật khoá tiết 1. Bỏ dấu khoá, lưu thiết lập và gửi lại liên kết buổi học.</dd><dt>Quên mã của giáo viên</dt><dd>Mã lưu trên máy đã đặt. Mở web bằng một liên kết buổi học mới có mã mới, hoặc xoá dữ liệu trang web trong trình duyệt của máy đó.</dd><dt>Mô hình 3D chậm trên máy yếu</dt><dd>Đóng bớt thẻ trình duyệt; dùng chế độ &quot;Bản vẽ&quot; khi vẽ, chỉ chuyển &quot;Xem đôi&quot; hoặc &quot;Không gian 3D&quot; khi cần xem.</dd><dt>Bảng theo dõi không hiện bài</dt><dd>Kiểm tra mạng và địa chỉ Firebase; các tổ phải mở web bằng liên kết buổi học được sao chép sau khi lưu địa chỉ.</dd></dl></div><p class="row"><a class="btn" href="assets/Huong-dan-giao-vien.pdf" download>Tải hướng dẫn chi tiết (PDF)</a><a class="btn ghost" href="assets/Huong-dan-giao-vien.pdf" target="_blank" rel="noopener">Mở trong thẻ mới</a></p></div>
 </section>
 
 <!-- ===== TRANG GIÁO VIÊN ===== -->
@@ -5027,7 +5050,7 @@ function undo(){if(!hist.length){say('Không còn bước nào để hoàn tác.
 function say(t){$('status').textContent=t}
 
 /* ---- điều hướng ---- */
-var VIEWS=['trang-chu','nhiem-vu','doc-ban-ve','dung-mat-bang','kiem-tra','giao-vien'];
+var VIEWS=['trang-chu','nhiem-vu','doc-ban-ve','dung-mat-bang','kiem-tra','giao-vien','huong-dan'];
 var SNAME={'nhiem-vu':'Nhiệm vụ','doc-ban-ve':'Đọc bản vẽ','dung-mat-bang':'Dựng mặt bằng','kiem-tra':'Kiểm tra và đánh giá'},SORD=['nhiem-vu','doc-ban-ve','dung-mat-bang','kiem-tra'];
 function stepBar(v){var old=document.getElementById('stepbar');if(old)old.remove();var i=SORD.indexOf(v);
   document.querySelectorAll('.steps a').forEach(function(a){a.classList.toggle('done',i>=0&&SORD.indexOf(a.dataset.v)<i&&SORD.indexOf(a.dataset.v)>=0)});
@@ -5041,6 +5064,12 @@ function show(v){if(VIEWS.indexOf(v)<0)v='trang-chu';
   document.querySelectorAll('.steps a').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='kiem-tra')renderCheck();if(v==='trang-chu'&&typeof paintHome==='function')paintHome();window.scrollTo(0,0)}
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-v]');if(a)show(a.dataset.v)});
+(function(){var hs=$('hd-t-hs'),gv=$('hd-t-gv');function pick(g){hs.classList.toggle('on',!g);gv.classList.toggle('on',g);hs.setAttribute('aria-selected',g?'false':'true');gv.setAttribute('aria-selected',g?'true':'false');$('hd-hs').hidden=g;$('hd-gv').hidden=!g}
+  hs.onclick=function(){pick(false)};gv.onclick=function(){pick(true)};
+  var m=$('vid-modal'),v=$('vid-v'),last=null;function close(){try{v.pause()}catch(e){}m.hidden=true;var f=$('film-v');try{if(f&&!matchMedia('(prefers-reduced-motion: reduce)').matches)f.play()}catch(e){}if(last)last.focus()}
+  $('vid-open2').onclick=$('vid-open').onclick=function(){last=this;m.hidden=false;$('vid-msg').textContent='';var f=$('film-v');try{if(f)f.pause()}catch(e){}$('vid-close').focus();var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})};
+  v.addEventListener('error',function(){$('vid-msg').textContent='Chưa mở được video. Kiểm tra thư mục assets nằm cạnh tệp index.html.'});
+  $('vid-close').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()})})();
 window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
 
 /* ---- bước 1, 2: bản vẽ mẫu ---- */
