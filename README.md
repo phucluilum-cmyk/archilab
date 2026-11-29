@@ -1,4 +1,6 @@
-# Xưởng vẽ mặt bằng nhà
+# ArchiLab – Phòng thực hành kiến trúc số
+
+Từ nét vẽ đến không gian sống.
 
 Học liệu số môn Công nghệ 10 (sách Kết nối tri thức), Bài 15 "Bản vẽ xây dựng".
 Học sinh làm việc theo tổ: đọc bản vẽ nhà mẫu, tự dựng mặt bằng, xem ngôi nhà trong không gian 3D và tự kiểm tra.

@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="Xưởng vẽ mặt bằng nhà: học liệu số Công nghệ 10, Bài 15 Bản vẽ xây dựng. Đọc bản vẽ mẫu, dựng mặt bằng, xem không gian 3D và tự kiểm tra.">
+<meta name="description" content="ArchiLab – Phòng thực hành kiến trúc số: học liệu số Công nghệ 10, Bài 15 Bản vẽ xây dựng. Đọc bản vẽ mẫu, dựng mặt bằng, xem không gian 3D và tự kiểm tra.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xưởng vẽ mặt bằng nhà</title>
+<title>ArchiLab – Phòng thực hành kiến trúc số</title>
 <style>
 /* Hướng C "Xưởng mô hình": nền sáng, thẻ trắng bo tròn, điểm nhấn xanh ngọc; tờ giấy vẽ luôn trắng. Bố cục: thanh bước | mỗi bước một màn. */
 :root{
@@ -576,8 +576,8 @@ body.film[data-view="trang-chu"] main{padding-top:0}
 <header class="top">
   <div class="brand">
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#D8EFEF"/><path d="M8 20 20 10l12 10v11H8z" fill="#F3E9DA" stroke="#0B6E6E" stroke-width="2" stroke-linejoin="round"/><path d="M16 31v-7h8v7" fill="none" stroke="#0B6E6E" stroke-width="2"/><path d="M8 20 20 10l12 10" fill="none" stroke="#C4643F" stroke-width="2.5" stroke-linejoin="round"/></svg>
-    <div><h1><a href="#trang-chu" class="homelink">Xưởng vẽ mặt bằng nhà</a></h1>
-    <div class="sub">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng · Làm việc theo tổ</div></div>
+    <div><h1><a href="#trang-chu" class="homelink">ArchiLab</a></h1>
+    <div class="sub">Phòng thực hành kiến trúc số · Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</div></div>
   </div>
   <nav class="steps" aria-label="Các bước của bài học">
     <a href="#nhiem-vu" data-v="nhiem-vu"><span class="n">1</span>Nhiệm vụ</a>
@@ -609,10 +609,10 @@ body.film[data-view="trang-chu"] main{padding-top:0}
     <div class="film-stage">
       <video id="film-v" muted loop autoplay playsinline preload="auto" poster="assets/intro-poster.jpg" src="assets/intro.mp4" aria-label="Phim ngắn: từ bản vẽ mặt bằng, tường mọc lên thành ngôi nhà, máy quay đi vào phòng khách rồi lùi ra mô hình cắt"></video>
       <div class="film-cap" id="film-cap" aria-live="polite">
-        <div class="fc on" data-a="0" data-b="2.4"><p class="hero-kicker">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</p><h2>Vẽ ngôi nhà của em thành bản vẽ, rồi bước vào bên trong</h2><p>Xem một bản vẽ mặt bằng trở thành ngôi nhà, rồi tự tay làm điều đó với tổ của em.</p></div>
+        <div class="fc on" data-a="0" data-b="2.4"><p class="hero-kicker">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</p><h2>Từ nét vẽ đến không gian sống</h2><p>Xem một bản vẽ mặt bằng trở thành ngôi nhà, rồi tự tay làm điều đó với tổ của em.</p></div>
         <div class="fc" data-a="2.4" data-b="4.2"><h2>Mỗi nét liền đậm là một bức tường</h2><p>Trên mặt bằng, tường bị mặt phẳng cắt đi qua nên được vẽ bằng nét liền đậm. Cửa đi có cung mở, cửa sổ có kí hiệu riêng.</p></div>
         <div class="fc" data-a="4.2" data-b="5.8"><h2>Nhìn từ phía trước là mặt đứng</h2><p>Mặt đứng cho biết hình dáng bên ngoài của ngôi nhà: cửa đi, cửa sổ, chiều cao tường và mái.</p></div>
-        <div class="fc" data-a="5.8" data-b="8"><h2>Bước vào trong để kiểm tra bản vẽ</h2><p>Phòng có đủ rộng không, cửa có mở đúng chỗ không? Trong xưởng vẽ, em đi được vào chính ngôi nhà mình vừa vẽ.</p></div>
+        <div class="fc" data-a="5.8" data-b="8"><h2>Bước vào trong để kiểm tra bản vẽ</h2><p>Phòng có đủ rộng không, cửa có mở đúng chỗ không? Trong ArchiLab, em đi được vào chính ngôi nhà mình vừa vẽ.</p></div>
         <div class="fc" data-a="8" data-b="99"><h2>Cắt ngang ngôi nhà, nhìn từ trên xuống: đó là mặt bằng</h2><p>Giờ đến lượt tổ em lập mặt bằng cho ngôi nhà của mình.</p></div>
       </div>
       <div class="film-bar" aria-hidden="true"><i id="film-prog"></i></div>
@@ -623,16 +623,16 @@ body.film[data-view="trang-chu"] main{padding-top:0}
   <div class="hero">
     <div class="hero-text">
       <p class="hero-kicker">Công nghệ 10 · Bài 15 · Bản vẽ xây dựng</p>
-      <h2>Vẽ ngôi nhà của em thành bản vẽ, rồi bước vào bên trong</h2>
-      <p class="hero-lead">Tổ em đọc một mặt bằng mẫu, tự dựng mặt bằng trên lưới 1 mét và thấy ngay ngôi nhà đó hiện lên trong không gian 3D. Vẽ sai quy ước, máy chỉ ra chỗ cần sửa.</p>
-      <div class="row hero-cta"><a class="btn big" href="#nhiem-vu" data-v="nhiem-vu">Bắt đầu bài học</a><a class="btn ghost big" href="#dung-mat-bang" data-v="dung-mat-bang">Vào thẳng xưởng vẽ</a></div>
+      <h2>Từ nét vẽ đến không gian sống</h2>
+      <p class="hero-lead">Vẽ ngôi nhà của em thành bản vẽ, rồi bước vào bên trong. Tổ em đọc một mặt bằng mẫu, tự dựng mặt bằng trên lưới 1 mét và thấy ngay ngôi nhà đó hiện lên trong không gian 3D. Vẽ sai quy ước, máy chỉ ra chỗ cần sửa.</p>
+      <div class="row hero-cta"><a class="btn big" href="#nhiem-vu" data-v="nhiem-vu">Bắt đầu bài học</a><a class="btn ghost big" href="#dung-mat-bang" data-v="dung-mat-bang">Vào thẳng bước dựng mặt bằng</a></div>
       <p class="small"><a href="#giao-vien" data-v="giao-vien">Dành cho giáo viên: thiết lập buổi học, bốc đề, theo dõi các tổ</a></p>
     </div>
     <figure class="hero-plan"><div class="sheet"><svg id="home-plan" role="img" aria-label="Mặt bằng nhà mẫu một tầng có ghi kích thước"></svg></div><figcaption>Mặt bằng nhà mẫu, tỉ lệ 1:100. Ở bước 2 em sẽ tập đọc bản vẽ này.</figcaption></figure>
   </div>
   <div class="home-block">
     <h3>Từ nét vẽ đến ngôi nhà</h3>
-    <p class="small" style="margin:-8px 0 16px">Cùng một căn nhà, ba cách nhìn. Trong xưởng vẽ, sửa ở bản vẽ thì hai hình còn lại đổi theo.</p>
+    <p class="small" style="margin:-8px 0 16px">Cùng một căn nhà, ba cách nhìn. Trong ArchiLab, sửa ở bản vẽ thì hai hình còn lại đổi theo.</p>
     <div class="home-three">
       <figure><div class="shot"><img src="assets/nha-tu-tren.webp" alt="Căn nhà nhìn thẳng từ trên xuống sau khi bỏ mái, thấy rõ các phòng và đồ đạc" loading="lazy"></div><figcaption><b>Mặt bằng</b>Nhìn từ trên xuống sau khi cắt ngang: thấy vị trí tường, cửa, đồ đạc của từng phòng.</figcaption></figure>
       <figure><div class="shot"><img src="assets/mo-hinh-cat.webp" alt="Mô hình ba chiều của căn nhà bị cắt ngang, nhìn chéo từ trên cao" loading="lazy"></div><figcaption><b>Mô hình cắt</b>Nhìn chéo vào phần nhà còn lại: thấy thêm chiều cao tường và bệ cửa sổ.</figcaption></figure>
@@ -655,7 +655,7 @@ body.film[data-view="trang-chu"] main{padding-top:0}
   </div>
   <div class="home-two">
     <div class="home-block">
-      <h3>Cách điều khiển trong xưởng vẽ</h3>
+      <h3>Cách điều khiển trong ArchiLab</h3>
       <dl class="keys">
         <dt>Vẽ tường</dt><dd>Chọn Vẽ tường, nhấn giữ chuột trên lưới rồi kéo.</dd>
         <dt>Đặt cửa</dt><dd>Chọn Cửa đi hoặc Cửa sổ, bấm lên một bức tường.</dd>
@@ -1099,7 +1099,7 @@ body.film[data-view="trang-chu"] main{padding-top:0}
     </div>
   </div>
 </dialog>
-<footer>Thầy Hồ Tấn Tài · Trường THPT Hà Huy Tập · Học liệu số môn Công nghệ 10</footer>
+<footer>ArchiLab · Đọc bản vẽ – Thiết kế – Trải nghiệm – Kiến tạo · Thầy Hồ Tấn Tài · Trường THPT Hà Huy Tập · Học liệu số môn Công nghệ 10</footer>
 
 <script src="three.min.js"></script>
 <script>/* GLTFLoader three r128 (MIT) */try{if(window.THREE){( function () {
